@@ -24,31 +24,32 @@ const en = {
   lw: {
     km: '2022',
     place: 'LW Tecnologia · until 2024',
-    title: 'Vehicle debts at scale',
+    title: 'From PHP to microservices',
     role: 'Developer I → II → Mid-level: two promotions in 15 months',
     panels: [
       {
-        title: 'Plates, IPVA and licensing',
-        text: 'I started on a PHP system for vehicle documentation, integrating with the state traffic departments (Detran) to issue plates, IPVA and licensing.',
+        title: 'Plates, vehicle tax and licensing',
+        text: 'I started as Developer I on a fleet-management SaaS: a PHP system for vehicle paperwork, integrated with Brazil’s state DMVs (Detran) for plates, annual vehicle tax (IPVA) and licensing.',
       },
       {
-        title: 'LW Débitos, today Consulta Fácil',
-        text: 'I worked on creating and architecting its event-driven microservices and on building the customer web platform, connected to government agencies to pay IPVA, licensing and other vehicle debts. I built integrations with payment systems, plus integrations with financial software for bank reconciliation.',
+        title: 'LW Débitos, now Consulta Fácil',
+        text: 'I worked on the architecture and build of its event-driven microservices and on the customer web platform, connected to government agencies, where clients pay vehicle tax, licensing and other debts. I integrated payment systems and financial software for bank reconciliation.',
       },
       {
-        title: 'Spreadsheets, moved to the cloud',
-        text: 'Fleet operators uploaded huge spreadsheets that were processed in their own browser. I redesigned it as a cloud pipeline with real-time feedback.',
+        title: 'One refresh and it was all gone',
+        text: 'Upload and validation ran in the client’s browser: 2–3 minutes on average, and a power cut, a dropped connection or an accidental refresh could wipe out all progress. I redesigned it as a cloud pipeline: S3, SQS, a consumer microservice and live progress over WebSocket.',
       },
       {
         title: 'Every row accounted for',
-        text: 'Success, total or partial failure: failed rows came back as a new .xlsx with the reason for each one, ready to fix and re-upload. Valid vehicles went straight to the debt search.',
+        text: 'Server-side, processing dropped to 30–90 seconds on average, a refresh lost nothing, and clients were free to do other work. Failed rows came back in an .xlsx with the reason for each, ready to fix and re-upload; valid vehicles went straight to the debt search.',
       },
     ],
     payments: 'payments · reconciliation',
     pipeline: { steps: ['Upload', 'S3', 'SQS', 'Consumer', 'WebSocket'], progress: 'processing rows', errors: 'errors.xlsx' },
     stats: [
+      ['2–3 min', 'before, in the browser'],
+      ['30–90 s', 'after, in the cloud'],
       ['2', 'promotions in 15 months'],
-      ['0', 'spreadsheets processed in the user’s browser'],
     ],
   },
   harve: {
@@ -160,31 +161,32 @@ const pt: Dict = {
   lw: {
     km: '2022',
     place: 'LW Tecnologia · até 2024',
-    title: 'Débitos veiculares em escala',
+    title: 'Do PHP aos microsserviços',
     role: 'Dev I → II → Pleno: duas promoções em 15 meses',
     panels: [
       {
         title: 'Emplacamento, IPVA e licenciamento',
-        text: 'Comecei num sistema PHP de documentação veicular, com integrações com os Detrans para emplacamento, IPVA e licenciamento.',
+        text: 'Comecei como Dev I num SaaS de gestão de frotas: um sistema PHP de documentação veicular, integrado aos Detrans para emplacamento, IPVA e licenciamento.',
       },
       {
         title: 'LW Débitos, hoje Consulta Fácil',
-        text: 'Atuei na criação e na arquitetura dos microsserviços orientados a eventos e no desenvolvimento da plataforma web dos clientes, conectada aos órgãos competentes para pagar IPVA, licenciamento e outros débitos veiculares. Realizei integrações com sistemas de pagamentos, além de integração com softwares financeiros para conciliação bancária.',
+        text: 'Atuei na arquitetura e na criação dos microsserviços orientados a eventos e na plataforma web dos clientes, conectada aos órgãos de trânsito, para pagar IPVA, licenciamento e outros débitos. Integrei sistemas de pagamento e softwares financeiros para conciliação bancária.',
       },
       {
-        title: 'Planilhas, agora na nuvem',
-        text: 'Os operadores de frota subiam planilhas enormes que eram processadas no próprio navegador. Redesenhei isso como um pipeline na nuvem com retorno em tempo real.',
+        title: 'Um F5 e tudo se perdia',
+        text: 'Upload e validação rodavam no navegador do cliente: 2 a 3 minutos em média, e uma queda de luz, de internet ou um F5 sem querer podia jogar tudo fora. Redesenhei como pipeline na nuvem: S3, SQS, um microsserviço consumidor e progresso ao vivo via WebSocket.',
       },
       {
         title: 'Nenhuma linha perdida',
-        text: 'Sucesso, falha total ou parcial: as linhas com erro voltavam num novo .xlsx com o motivo de cada uma, prontas para corrigir e reenviar. Os veículos válidos já seguiam para a busca de débitos.',
+        text: 'No servidor, o processamento caiu para 30 a 90 s em média, sem risco de perda, e o cliente ficava livre para outras tarefas. Erros voltavam num .xlsx com o motivo por linha, pronto para corrigir e reenviar; veículos válidos iam direto à busca de débitos.',
       },
     ],
     payments: 'pagamentos · conciliação',
     pipeline: { steps: ['Upload', 'S3', 'SQS', 'Consumer', 'WebSocket'], progress: 'processando linhas', errors: 'erros.xlsx' },
     stats: [
+      ['2–3 min', 'antes, no navegador'],
+      ['30–90 s', 'depois, na nuvem'],
       ['2', 'promoções em 15 meses'],
-      ['0', 'planilhas processadas no navegador do usuário'],
     ],
   },
   harve: {

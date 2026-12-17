@@ -88,10 +88,10 @@ img, svg { display: block; max-width: 100%; }
 .card p { color: var(--muted); }
 .card .num { font: 800 0.8rem var(--text); color: var(--accent); letter-spacing: 0.1em; display: block; margin-bottom: 10px; }
 .scene { width: 100%; max-width: 760px; }
-.stats { display: flex; gap: 20px; margin-top: 18px; flex-wrap: wrap; }
-.stats div { display: grid; }
-.stats b { font: 800 2.2rem var(--display); color: var(--accent); line-height: 1; }
-.stats span { font-size: 0.8rem; color: var(--muted); max-width: 16ch; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 14px; margin-top: 16px; }
+.stats div { display: grid; align-content: start; }
+.stats b { font: 800 1.7rem var(--display); color: var(--accent); line-height: 1.1; white-space: nowrap; }
+.stats span { font-size: 0.78rem; line-height: 1.35; color: var(--muted); }
 .skyline, .road, .avatar { display: none; }
 
 /* Só com movimento: vira um “side-scroller” preso na tela */
@@ -100,7 +100,7 @@ img, svg { display: block; max-width: 100%; }
 .motion .chapter-scene .chapter-sign h2 { font-size: clamp(1.6rem, 3.2vw, 2.6rem); }
 .motion .track { flex-direction: row; position: absolute; inset: 0; will-change: transform; z-index: 2; }
 .motion .panel { flex: 0 0 100vw; height: 100%; padding: 0; display: block; }
-.motion .panel .card { position: absolute; left: clamp(16px, 6vw, 96px); top: clamp(230px, 34vh, 320px); width: min(400px, 40vw); }
+.motion .panel .card { position: absolute; left: clamp(16px, 6vw, 96px); top: clamp(220px, 28vh, 300px); width: min(420px, 40vw); }
 .motion .panel .scene { position: absolute; right: clamp(0px, 5vw, 80px); bottom: calc(var(--road-h) - 2px); width: min(56vw, 760px); }
 .skyline path { fill: var(--sky, #1a2236); }
 .motion .skyline { display: block; position: absolute; left: 0; bottom: var(--road-h); width: 260vw; height: 46vh; z-index: 1; opacity: 0.5; will-change: transform; }
