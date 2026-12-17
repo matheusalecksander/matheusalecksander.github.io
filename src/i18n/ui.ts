@@ -59,8 +59,8 @@ const en = {
     role: 'Full-stack instructor, running in parallel the whole way',
     panels: [
       {
-        title: 'Teaching how to build with AI',
-        text: 'Since 2023 I teach AI-assisted web development to adult cohorts and take an active part in creating the course content.',
+        title: 'Teaching people to build with AI',
+        text: 'Since 2023 I’ve taught AI-assisted web development to adult cohorts, and I co-author the course content. More than 100 students have been through my classes, rated 4.75/5 on average over the last three years.',
       },
       {
         title: 'My modules',
@@ -78,6 +78,10 @@ const en = {
     board: ['Git & GitHub', 'JS → TS', 'Node.js', 'PWA + Capacitor'],
     install: 'Install app',
     review: ['Great function name!', 'What about extracting this?', 'Approved ✓'],
+    stats: [
+      ['4.75/5', 'average rating, last 3 years'],
+      ['100+', 'students in my classes'],
+    ],
   },
   rapido: {
     km: '2025',
@@ -86,29 +90,29 @@ const en = {
     role: 'Senior Software Engineer · Development Lead',
     panels: [
       {
-        title: 'Leading the team',
-        text: 'I lead the group’s development team: architecture decisions, coding standards, code review and delivery planning, plus the DigitalOcean infrastructure with Docker and CI/CD.',
+        title: 'Leading the team and the infrastructure',
+        text: 'I lead the dev team and own the infrastructure on DigitalOcean. When I arrived, the legacy PHP system went down 2–3 times a day; I optimized servers and the database, tuned queries and added indexes. Operations haven’t reported an outage in over 8 months.',
       },
       {
-        title: '+85% status updates delivered',
-        text: 'I redesigned the status-update delivery architecture with Node.js/TypeScript microservices and background workers. The delivery rate of client status updates went up 85%.',
+        title: 'From 15% to 80%+ on the first try',
+        text: 'We send about 2,000 status updates an hour, and only around 300 reached clients on the first attempt. I redesigned delivery with Node.js/TypeScript microservices and background workers: now it’s 1,600 to 1,900.',
       },
       {
-        title: 'A brand-new operations platform',
-        text: 'I own the architecture of a new platform: partner payouts, pricing engine, ERP integration, web portal, operations dashboard and mobile app.',
+        title: 'From scratch: a TMS and a new platform',
+        text: 'With one other developer, I built a reverse-logistics TMS from scratch: I architected and prototyped it and built the web and mobile BFFs and the web portal; the other dev built the Flutter app. I also own the architecture of the new operations platform.',
       },
       {
         title: 'AI checking delivery proofs',
-        text: 'A service that validates photos of delivery receipts with OCR and computer vision: 86% accuracy on real cases, rolled out in shadow mode before operations relied on it.',
+        text: 'I built a service that checks photos of delivery receipts with OCR and computer vision: 86% verdict accuracy on 50 real cases. It went to production in shadow mode, without affecting operations, so we could measure before trusting it.',
       },
     ],
     statuses: ['Picked up', 'In transit', 'Delivered'],
     hub: { center: 'Platform', nodes: ['Payouts', 'Pricing', 'ERP', 'Portal', 'Dashboard', 'App'] },
     scan: { ok: 'approved ✓', shadow: 'shadow mode' },
     stats: [
-      ['+85%', 'client status updates delivered'],
-      ['86%', 'accuracy validating delivery proofs'],
-      ['6', 'fronts in the new platform'],
+      ['80%+', 'delivered on the 1st try (was 15%)'],
+      ['99.99%', 'uptime on the legacy system'],
+      ['86%', 'accuracy on 50 real cases'],
     ],
   },
   projects: {
@@ -197,7 +201,7 @@ const pt: Dict = {
     panels: [
       {
         title: 'Ensinando a construir com IA',
-        text: 'Desde 2023 dou aulas de desenvolvimento web com IA para turmas de adultos e participo ativamente da criação do conteúdo das aulas.',
+        text: 'Desde 2023 dou aulas de desenvolvimento web com IA para turmas de adultos e sou coautor do conteúdo do curso. Mais de 100 alunos já passaram pelas minhas aulas, com avaliação média de 4,75/5 nos últimos três anos.',
       },
       {
         title: 'Meus módulos',
@@ -215,6 +219,10 @@ const pt: Dict = {
     board: ['Git e GitHub', 'JS → TS', 'Node.js', 'PWA + Capacitor'],
     install: 'Instalar app',
     review: ['Ótimo nome de função!', 'Que tal extrair isso?', 'Aprovado ✓'],
+    stats: [
+      ['4,75/5', 'avaliação média em 3 anos'],
+      ['+100', 'alunos nas minhas turmas'],
+    ],
   },
   rapido: {
     km: '2025',
@@ -223,29 +231,29 @@ const pt: Dict = {
     role: 'Engenheiro de Software Sênior · Líder de Desenvolvimento',
     panels: [
       {
-        title: 'Liderando o time',
-        text: 'Lidero o time de desenvolvimento do grupo: decisões de arquitetura, padrões de código, code review e planejamento das entregas, além da infraestrutura na DigitalOcean com Docker e CI/CD.',
+        title: 'Liderando o time e a infraestrutura',
+        text: 'Lidero o time de dev e respondo pela infra na DigitalOcean. Quando cheguei, o sistema legado em PHP caía 2 a 3 vezes por dia; otimizei servidores e banco, melhorei consultas e criei índices. Há mais de 8 meses a operação não reclama de queda.',
       },
       {
-        title: '+85% de status entregues',
-        text: 'Redesenhei a arquitetura de envio de atualizações de status com microsserviços e workers em Node.js/TypeScript. A taxa de status entregues aos clientes subiu 85%.',
+        title: 'De 15% para 80%+ na primeira tentativa',
+        text: 'Enviamos cerca de 2 mil atualizações de status por hora, e só umas 300 chegavam ao cliente na primeira tentativa. Redesenhei o envio com microsserviços e workers em Node.js/TypeScript: hoje são de 1.600 a 1.900.',
       },
       {
-        title: 'Uma plataforma de operações nova',
-        text: 'Sou responsável pela arquitetura de uma nova plataforma: repasse a parceiros, motor de precificação, integração com ERP, portal web, dashboard de operações e app mobile.',
+        title: 'Do zero: um TMS e uma plataforma nova',
+        text: 'Com mais um dev, criei do zero um TMS de logística reversa: arquitetei, prototipei e desenvolvi os BFFs web e mobile e o portal web; o outro dev fez o app em Flutter. Também respondo pela arquitetura da nova plataforma de operações.',
       },
       {
         title: 'IA conferindo comprovantes',
-        text: 'Um serviço que valida fotos de comprovantes de entrega com OCR e visão computacional: 86% de acerto em casos reais, implantado em modo sombra antes de a operação confiar nele.',
+        text: 'Construí um serviço que valida fotos de comprovantes de entrega com OCR e visão computacional: 86% de acerto em 50 casos reais. Foi para produção em modo sombra, sem afetar a operação, para medir antes de confiar.',
       },
     ],
     statuses: ['Coletado', 'Em trânsito', 'Entregue'],
     hub: { center: 'Plataforma', nodes: ['Repasse', 'Precificação', 'ERP', 'Portal', 'Dashboard', 'App'] },
     scan: { ok: 'aprovado ✓', shadow: 'modo sombra' },
     stats: [
-      ['+85%', 'de status entregues aos clientes'],
-      ['86%', 'de acerto na validação de comprovantes'],
-      ['6', 'frentes na nova plataforma'],
+      ['80%+', 'entregues na 1ª tentativa (eram 15%)'],
+      ['99,99%', 'de uptime no sistema legado'],
+      ['86%', 'de acerto em 50 casos reais'],
     ],
   },
   projects: {

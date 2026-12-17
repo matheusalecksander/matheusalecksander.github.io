@@ -177,12 +177,12 @@ function chapterRapido() {
   if (!section) return;
   const q = (sel: string) => gsap.utils.toArray<SVGElement>(`.chapter-rapido ${sel}`);
   const count = section.querySelector('.rp-count')!;
-  const pct = { v: 0 };
+  const pct = { v: 15 };
   gsap.set(q('.rp-notif'), { opacity: 0, y: 12 });
   gsap.set(q('.rp-node'), { opacity: 0, y: 12 });
   gsap.set(q('.rp-ok'), { opacity: 0, y: 12 });
   gsap.set(q('.rp-laser'), { opacity: 0 });
-  count.textContent = '+0%';
+  count.textContent = '15%';
 
   sceneChapter('rapido', {
     // pacotes andam na esteira e os status chegam no celular do cliente
@@ -191,7 +191,7 @@ function chapterRapido() {
       build: (tl, at) => {
         tl.to(q('.rp-boxes'), { x: 120, duration: 1.4 }, at)
           .to(q('.rp-notif'), { opacity: 1, y: 0, duration: 0.25, stagger: 0.4 }, `${at}+=0.2`)
-          .to(pct, { v: 85, duration: 1.4, onUpdate: () => { count.textContent = `+${Math.round(pct.v)}%`; } }, at);
+          .to(pct, { v: 80, duration: 1.4, onUpdate: () => { count.textContent = pct.v >= 80 ? '80%+' : `${Math.round(pct.v)}%`; } }, at);
       },
     },
     // as frentes da plataforma se ligam ao centro
