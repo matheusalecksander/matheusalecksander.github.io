@@ -52,6 +52,9 @@ function sceneChapter(name: string, holds: Record<number, Hold> = {}) {
   const lane = section.querySelector<HTMLElement>('.lane')!;
   const avatar = section.querySelector<HTMLElement>('.avatar')!;
   const panels = track.children.length;
+  // o card fica logo abaixo da placa, que quebra em mais linhas em telas estreitas
+  const sign = section.querySelector<HTMLElement>('.chapter-sign')!;
+  new ResizeObserver(() => section.style.setProperty('--sign-h', `${sign.offsetHeight}px`)).observe(sign);
   const panelX = (i: number) => () => -i * window.innerWidth;
   const length = panels - 1 + Object.values(holds).reduce((sum, h) => sum + h.dur, 0);
 

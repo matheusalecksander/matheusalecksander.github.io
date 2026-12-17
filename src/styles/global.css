@@ -32,7 +32,7 @@ img, svg { display: block; max-width: 100%; }
   position: fixed; inset: 0 0 auto 0; z-index: 50;
   display: flex; align-items: center; gap: 24px;
   padding: 16px clamp(16px, 4vw, 48px);
-  background: linear-gradient(var(--bg) 30%, transparent);
+  background: #0b0d12d9; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 .brand { font: 800 1.3rem var(--display); text-decoration: none; }
 .brand span { color: var(--lane); }
@@ -112,12 +112,25 @@ img, svg { display: block; max-width: 100%; }
   .motion .chapter-scene .chapter-sign { padding: 76px 16px 0; gap: 2px; }
   .motion .chapter-scene .chapter-sign h2 { font-size: 1.45rem; }
   .motion .chapter-scene .chapter-sign .role { font-size: 0.85rem; }
-  .motion .panel .card { top: clamp(170px, 22svh, 230px); left: 16px; right: 16px; width: auto; max-width: none; padding: 16px 18px; }
+  .motion .panel .card { z-index: 2; top: calc(var(--sign-h, 190px) + 10px); left: 16px; right: 16px; width: auto; max-width: none; padding: 16px 18px; }
   .motion .panel .card h3 { font-size: 1.2rem; }
   .motion .panel .card p { font-size: 0.9rem; line-height: 1.5; }
-  .motion .stats b { font-size: 1.7rem; }
+  .motion .stats { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+  .motion .stats b { font-size: 1.5rem; }
+  .motion .stats span { max-width: 15ch; }
   .motion .panel .scene { width: 100vw; right: 0; }
   .motion .avatar { left: 3vw; width: 40px; bottom: calc(var(--road-h) * 0.5); }
+}
+@media (max-width: 360px), (max-height: 600px) and (max-width: 800px) {
+  /* telas pequenas: tudo mais compacto para o card não engolir a cena */
+  .motion .chapter-scene .chapter-sign { padding-top: 64px; }
+  .motion .chapter-scene .chapter-sign h2 { font-size: 1.25rem; }
+  .motion .chapter-scene .chapter-sign .role { font-size: 0.78rem; }
+  .motion .panel .card { padding: 12px 14px; }
+  .motion .panel .card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .motion .panel .card p { font-size: 0.8rem; line-height: 1.45; }
+  .motion .stats b { font-size: 1.3rem; }
+  .motion .panel .scene { width: 88vw; right: 6vw; }
 }
 
 /* Avatar andando */
