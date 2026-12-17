@@ -1,0 +1,130 @@
+---
+import type { Locale } from '../i18n/locale';
+import { ui } from '../i18n/ui';
+import SceneChapter from './SceneChapter.astro';
+
+interface Props { locale: Locale }
+const t = ui[Astro.props.locale].harve;
+const [p1, p2, p3, p4] = t.panels;
+const chalk = '#eef3ea';
+const mono = "ui-monospace, 'SF Mono', Menlo, monospace";
+const students = [
+  [90, '#2a1a12'], [170, '#7a4a22'], [250, '#111'], [400, '#c9a26b'], [480, '#3b2a20'], [560, '#111'],
+] as const;
+---
+<SceneChapter name="harve" km={t.km} place={t.place} title={t.title} role={t.role}>
+  <article class="panel">
+    <div class="card"><span class="num">01</span><h3>{p1.title}</h3><p>{p1.text}</p></div>
+    <svg class="scene" viewBox="0 0 640 360" aria-hidden="true">
+      <rect x="20" y="70" width="600" height="290" rx="8" fill="#17302a" />
+      <path d="M10 74l310-50 310 50z" fill="#1d3d34" />
+      <rect x="270" y="34" width="100" height="26" rx="6" fill="var(--harve)" />
+      <text x="320" y="53" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="15" fill="#06231a">HARVE</text>
+      <rect x="230" y="100" width="300" height="120" rx="6" fill="#1f4a3b" stroke="#8a6a3e" stroke-width="6" />
+      <text x="380" y="170" text-anchor="middle" font-family={mono} font-size="34" fill={chalk}>&lt;/&gt; + AI</text>
+      <rect x="40" y="110" width="140" height="90" rx="4" fill="#244b40" /><path d="M110 110v90M40 155h140" stroke="#17302a" stroke-width="5" />
+      <g>
+        <rect x="186" y="186" width="34" height="58" rx="10" fill="var(--harve)" />
+        <circle cx="203" cy="172" r="14" fill="#c68642" /><path d="M189 170c0-10 7-15 14-15s14 5 14 14c-4-4-9-5-14-4-6 0-10 2-14 5z" fill="#1b1410" />
+        <rect x="216" y="188" width="24" height="7" rx="3" fill="#c68642" transform="rotate(-30 216 191)" />
+        <rect x="190" y="244" width="10" height="40" rx="4" fill="#232b3f" /><rect x="206" y="244" width="10" height="40" rx="4" fill="#2d3750" />
+      </g>
+      {students.map(([x, hair]) => (
+        <g>
+          <rect x={x - 26} y="292" width="52" height="40" rx="16" fill="#2d6a56" />
+          <circle cx={x} cy="280" r="15" fill="#c68642" /><path d={`M${x - 15} 280a15 15 0 0 1 30 0c-6-5-24-5-30 0z`} fill={hair} />
+          <rect x={x - 40} y="324" width="80" height="10" rx="3" fill="#8a6a3e" />
+        </g>
+      ))}
+    </svg>
+  </article>
+
+  <article class="panel">
+    <div class="card"><span class="num">02</span><h3>{p2.title}</h3><p>{p2.text}</p></div>
+    <svg class="scene board" viewBox="0 0 640 360" aria-hidden="true">
+      <rect x="30" y="30" width="580" height="280" rx="10" fill="#1f4a3b" stroke="#8a6a3e" stroke-width="10" />
+      <rect x="60" y="312" width="520" height="12" rx="4" fill="#8a6a3e" />
+      <rect x="120" y="306" width="30" height="8" rx="3" fill={chalk} /><rect x="160" y="306" width="18" height="8" rx="3" fill="#ffc531" />
+      {t.board.map((label, i) => (
+        <g class="hb-tab" data-i={i}>
+          <rect x={58 + i * 134} y="48" width="124" height="28" rx="14" fill="#2b5e4c" />
+          <text x={120 + i * 134} y="67" text-anchor="middle" font-family="Inter" font-weight="600" font-size="13" fill={chalk}>{label}</text>
+        </g>
+      ))}
+      <g class="hb-state" data-i="0">
+        <path d="M90 200H550" stroke={chalk} stroke-width="4" />
+        <path d="M200 200C240 200 240 140 280 140H400C440 140 440 200 470 200" stroke="var(--harve)" stroke-width="4" fill="none" />
+        {[120, 200, 470, 530].map((x) => <circle cx={x} cy="200" r="11" fill="#1f4a3b" stroke={chalk} stroke-width="4" />)}
+        {[300, 380].map((x) => <circle cx={x} cy="140" r="11" fill="#1f4a3b" stroke="var(--harve)" stroke-width="4" />)}
+        <text x="90" y="236" font-family={mono} font-size="16" fill={chalk}>main</text>
+        <text x="300" y="118" font-family={mono} font-size="16" fill="var(--harve)">feature/aula-git</text>
+        <text x="470" y="250" text-anchor="middle" font-family={mono} font-size="15" fill="#ffc531">git merge</text>
+      </g>
+      <g class="hb-state" data-i="1" font-family={mono} font-size="17" fill={chalk}>
+        <text x="80" y="120" fill="#9fc9b8">// JavaScript</text>
+        <text x="80" y="148">function soma(a, b) {'{'} return a + b {'}'}</text>
+        <text x="80" y="200" fill="var(--harve)">// TypeScript</text>
+        <text x="80" y="228">function soma(a: <tspan fill="#ffc531">number</tspan>, b: <tspan fill="#ffc531">number</tspan>): <tspan fill="#ffc531">number</tspan> {'{'}</text>
+        <text x="80" y="256">{"\u00a0\u00a0"}return a + b</text>
+        <text x="80" y="284">{'}'}</text>
+      </g>
+      <g class="hb-state" data-i="2" font-family={mono} font-size="17" fill={chalk}>
+        <text x="80" y="120" fill="#9fc9b8">$ node server.js</text>
+        <text x="80" y="160">app.get('/aulas', (req, res) =&gt; {'{'}</text>
+        <text x="80" y="188">{"\u00a0\u00a0"}res.json(aulas)</text>
+        <text x="80" y="216">{'}'})</text>
+        <rect x="430" y="232" width="110" height="40" rx="10" fill="var(--harve)" />
+        <text x="485" y="258" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="#06231a">200 OK</text>
+      </g>
+      <g class="hb-state" data-i="3">
+        <rect x="262" y="92" width="116" height="200" rx="18" fill="#10141f" stroke={chalk} stroke-width="4" />
+        <rect x="300" y="100" width="40" height="6" rx="3" fill="#333a4a" />
+        <rect x="296" y="140" width="48" height="48" rx="12" fill="var(--harve)" />
+        <text x="320" y="171" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="20" fill="#06231a">H</text>
+        <rect x="278" y="214" width="84" height="30" rx="15" fill="#ffc531" />
+        <text x="320" y="234" text-anchor="middle" font-family="Inter" font-weight="700" font-size="11" fill="#111">{t.install}</text>
+        <text x="420" y="160" font-family={mono} font-size="16" fill={chalk}>manifest.json</text>
+        <text x="420" y="190" font-family={mono} font-size="16" fill={chalk}>service worker</text>
+        <text x="420" y="220" font-family={mono} font-size="16" fill="var(--harve)">capacitor ✓</text>
+      </g>
+    </svg>
+  </article>
+
+  <article class="panel">
+    <div class="card"><span class="num">03</span><h3>{p3.title}</h3><p>{p3.text}</p></div>
+    <svg class="scene review" viewBox="0 0 640 360" aria-hidden="true">
+      <rect x="40" y="120" width="300" height="190" rx="10" fill="#e8e3d8" />
+      <rect x="52" y="132" width="276" height="166" rx="4" fill="#10141f" />
+      <path d="M20 310h340l-18 20H38z" fill="#c9c3b6" />
+      {([['#2a3246', 150], ['#5a1e24', 110], ['#164a37', 190], ['#164a37', 160], ['#2a3246', 130], ['#2a3246', 170]] as const).map(([c, w], i) => (
+        <rect x="64" y={146 + i * 24} width={w} height="14" rx="4" fill={c} />
+      ))}
+      {t.review.map((msg, i) => (
+        <g class="hr-bubble">
+          <rect x={380} y={70 + i * 78} width="230" height="52" rx="14" fill={i === 2 ? 'var(--harve)' : '#f5f1e8'} />
+          <path d={`M384 ${104 + i * 78}l-16 10 22-2z`} fill={i === 2 ? 'var(--harve)' : '#f5f1e8'} />
+          <text x="495" y={102 + i * 78} text-anchor="middle" font-family="Inter" font-weight="600" font-size="15" fill={i === 2 ? '#06231a' : '#111'}>{msg}</text>
+        </g>
+      ))}
+    </svg>
+  </article>
+
+  <article class="panel">
+    <div class="card"><span class="num">04</span><h3>{p4.title}</h3><p>{p4.text}</p></div>
+    <svg class="scene" viewBox="0 0 640 360" aria-hidden="true">
+      <rect x="60" y="60" width="440" height="280" rx="14" fill="#f5f1e8" />
+      <rect x="60" y="60" width="440" height="36" rx="14" fill="#dcd6c9" /><rect x="60" y="80" width="440" height="16" fill="#dcd6c9" />
+      {['#ff5a5f', '#ffc531', '#2bc48a'].map((c, i) => <circle cx={84 + i * 18} cy="78" r="6" fill={c} />)}
+      <rect x="84" y="116" width="180" height="20" rx="6" fill="#06231a" />
+      {[0, 1, 2].map((i) => <rect x={84 + i * 136} y="156" width="120" height="84" rx="10" fill={['#2bc48a', '#4c7dff', '#ffc531'][i]} opacity=".9" />)}
+      <rect x="84" y="258" width="392" height="14" rx="7" fill="#dcd6c9" /><rect x="84" y="284" width="280" height="14" rx="7" fill="#dcd6c9" />
+      <g class="float" style="--d:.2s"><path d="M560 90l12 30 30 12-30 12-12 30-12-30-30-12 30-12z" fill="#ffc531" /><path d="M590 180l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#f5f1e8" /></g>
+      {['React', 'TypeScript', 'AWS', 'OpenAI'].map((chip, i) => (
+        <g class="float" style={`--d:${i * 0.35}s`}>
+          <rect x={520} y={230 + i * 30} width="104" height="24" rx="12" fill="#1c2130" />
+          <text x="572" y={247 + i * 30} text-anchor="middle" font-family="Inter" font-weight="600" font-size="12" fill="#e8e9ee">{chip}</text>
+        </g>
+      ))}
+    </svg>
+  </article>
+</SceneChapter>

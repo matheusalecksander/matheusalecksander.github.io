@@ -1,7 +1,7 @@
 ---
 import type { Locale } from '../i18n/locale';
 import { ui } from '../i18n/ui';
-import Avatar from './Avatar.astro';
+import SceneChapter from './SceneChapter.astro';
 
 interface Props { locale: Locale }
 const t = ui[Astro.props.locale].lw;
@@ -10,19 +10,8 @@ const pl = t.pipeline;
 const nodes = [60, 185, 310, 435, 570];
 const rows = [true, true, false, true, true, true, false, true, true, true];
 ---
-<section class="chapter-scene chapter-lw" id="journey" aria-labelledby="lw-title">
-  <div class="pin">
-    <header class="sign chapter-sign">
-      <span class="period">{t.period}</span>
-      <h2 id="lw-title">{t.title}</h2>
-      <span class="role">{t.role}</span>
-    </header>
+<SceneChapter name="lw" id="journey" km={t.km} place={t.place} title={t.title} role={t.role}>
 
-    <svg class="skyline" viewBox="0 0 2600 300" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="#1a2236" d="M0 300V180h80v-60h60v90h70V90h90v120h60v-50h80v140h50V60h110v150h70v-90h60v180h80V120h100v90h60v-70h90v160h50V80h120v130h60v-60h70v150h90V110h80v100h70v-80h90v170h60V70h110v140h60v-50h80v140h70V100h90v110h60v-90h100v180h60V130h80v80h70v-60h90v150z" />
-    </svg>
-
-    <div class="track">
       <article class="panel">
         <div class="card" data-card>
           <span class="num">01</span>
@@ -131,17 +120,5 @@ const rows = [true, true, false, true, true, true, false, true, true, true];
           <g class="float" style="--d:.9s"><path d="M290 70h40l16 16v62h-56z" fill="var(--err)" /><path d="M300 104h36M300 116h36M300 128h24" stroke="#fff" stroke-width="4" stroke-linecap="round" /><path d="M276 150 q -40 30 -10 60" stroke="#ff5a5f" stroke-width="3" stroke-dasharray="6 6" fill="none" /></g>
         </svg>
       </article>
-    </div>
+</SceneChapter>
 
-    <div class="road" aria-hidden="true"><div class="lane"></div></div>
-    <Avatar />
-  </div>
-</section>
-
-<style>
-  .float { animation: bob 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
-  .dash { animation: dash 1.2s linear infinite; }
-  @keyframes bob { 50% { transform: translateY(-8px); } }
-  @keyframes dash { to { stroke-dashoffset: -32; } }
-  @media (prefers-reduced-motion: reduce) { .float, .dash { animation: none; } }
-</style>

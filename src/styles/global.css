@@ -60,10 +60,11 @@ img, svg { display: block; max-width: 100%; }
 .scroll-cue i { width: 2px; height: 40px; background: linear-gradient(var(--lane), transparent); animation: cue 1.6s ease-in-out infinite; }
 @keyframes cue { 0%, 100% { transform: scaleY(0.4); transform-origin: top; } 50% { transform: scaleY(1); } }
 .stickers { position: absolute; inset: 0; pointer-events: none; }
-.sticker { position: absolute; font: 800 0.9rem var(--display); padding: 8px 14px; border-radius: 12px; color: #111; rotate: var(--r, -6deg); box-shadow: 0 10px 30px #0006; }
+.sticker { position: absolute; white-space: nowrap; font: 800 0.9rem var(--display); padding: 8px 14px; border-radius: 12px; color: #111; rotate: var(--r, -6deg); box-shadow: 0 10px 30px #0006; }
 
 /* Chapter sign (comum) */
 .sign { display: grid; gap: 6px; }
+.sign .km { display: inline-block; margin-right: 8px; padding: 3px 8px; border: 2px solid #f5f1e8; border-radius: 5px; background: #0d6b3a; color: #fff; font: 700 0.78rem var(--text); letter-spacing: 0.06em; box-shadow: 0 0 0 2px #0d6b3a; }
 .sign .period { font: 600 0.8rem var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .sign h2 { font-size: clamp(2rem, 5vw, 4rem); }
 .sign .role { color: var(--muted); }
@@ -77,6 +78,7 @@ img, svg { display: block; max-width: 100%; }
 /* Capítulo com cena horizontal */
 .chapter-scene { --accent: var(--lw); position: relative; background: radial-gradient(120% 80% at 50% 0%, #141a2b, var(--bg) 70%); }
 .chapter-scene .pin { position: relative; overflow: hidden; }
+.chapter-harve { --accent: var(--harve); --sky: #15302a; background: radial-gradient(120% 80% at 50% 0%, #10241f, var(--bg) 70%); }
 .chapter-scene .chapter-sign { padding: 110px clamp(16px, 6vw, 96px) 24px; }
 .track { display: flex; flex-direction: column; }
 .panel { position: relative; display: grid; gap: 24px; padding: 24px clamp(16px, 6vw, 96px) 48px; }
@@ -99,14 +101,22 @@ img, svg { display: block; max-width: 100%; }
 .motion .panel { flex: 0 0 100vw; height: 100%; padding: 0; display: block; }
 .motion .panel .card { position: absolute; left: clamp(16px, 6vw, 96px); top: clamp(230px, 34vh, 320px); width: min(400px, 40vw); }
 .motion .panel .scene { position: absolute; right: clamp(0px, 5vw, 80px); bottom: calc(var(--road-h) - 2px); width: min(56vw, 760px); }
+.skyline path { fill: var(--sky, #1a2236); }
 .motion .skyline { display: block; position: absolute; left: 0; bottom: var(--road-h); width: 260vw; height: 46vh; z-index: 1; opacity: 0.5; will-change: transform; }
 .motion .road { display: block; position: absolute; inset: auto 0 0 0; height: var(--road-h); background: var(--road); z-index: 1; border-top: 4px solid #2a2f3b; }
 .motion .road .lane { position: absolute; left: 0; right: 0; top: 50%; height: 6px; translate: 0 -50%; background: repeating-linear-gradient(90deg, var(--lane) 0 60px, transparent 60px 120px); }
 .motion .avatar { display: block; position: absolute; z-index: 4; left: 8vw; bottom: calc(var(--road-h) * 0.55); width: clamp(54px, 6vw, 84px); }
 @media (max-width: 800px) {
-  .motion .panel .card { top: auto; bottom: calc(var(--road-h) + 46vw); width: auto; right: 16px; }
-  .motion .panel .scene { width: 92vw; right: 4vw; }
-  .motion .avatar { display: none; }
+  /* celular: placa compacta no topo, card logo abaixo, cena inteira em cima da estrada */
+  .motion .chapter-scene .chapter-sign { padding: 76px 16px 0; gap: 2px; }
+  .motion .chapter-scene .chapter-sign h2 { font-size: 1.45rem; }
+  .motion .chapter-scene .chapter-sign .role { font-size: 0.85rem; }
+  .motion .panel .card { top: clamp(170px, 22svh, 230px); left: 16px; right: 16px; width: auto; max-width: none; padding: 16px 18px; }
+  .motion .panel .card h3 { font-size: 1.2rem; }
+  .motion .panel .card p { font-size: 0.9rem; line-height: 1.5; }
+  .motion .stats b { font-size: 1.7rem; }
+  .motion .panel .scene { width: 100vw; right: 0; }
+  .motion .avatar { left: 3vw; width: 40px; bottom: calc(var(--road-h) * 0.5); }
 }
 
 /* Avatar andando */
@@ -151,3 +161,23 @@ img, svg { display: block; max-width: 100%; }
 footer { text-align: center; color: #5d6472; font-size: 0.8rem; padding: 24px; }
 
 [data-reveal] { will-change: transform, opacity; }
+
+/* Detalhes vivos das cenas */
+.float { animation: bob 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.dash { animation: dash 1.2s linear infinite; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+@keyframes dash { to { stroke-dashoffset: -32; } }
+@media (prefers-reduced-motion: reduce) { .float, .dash, .scroll-cue i { animation: none; } }
+
+/* Sem movimento, o quadro da Harve mostra só o primeiro módulo */
+.hb-state:not([data-i='0']) { opacity: 0; }
+
+/* Hero no celular: os chips vão para os cantos livres, sem cobrir texto nem sair da tela */
+@media (max-width: 640px) {
+  .sticker { font-size: 0.75rem; padding: 6px 10px; }
+  .sticker:nth-child(1) { top: 86px !important; left: 16px !important; }
+  .sticker:nth-child(2) { top: 92px !important; left: auto !important; right: 16px; }
+  .sticker:nth-child(3) { top: auto !important; bottom: 76px; left: 16px !important; }
+  .sticker:nth-child(4) { top: auto !important; bottom: 80px; left: auto !important; right: 16px; }
+  .hero { padding-top: 140px; padding-bottom: 130px; }
+}

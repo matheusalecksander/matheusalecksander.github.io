@@ -1,0 +1,26 @@
+---
+// Moldura comum dos capítulos com cena: placa, skyline, trilha horizontal, estrada e avatar.
+// Os painéis entram pelo slot; o movimento fica em scripts/motion.ts.
+import Avatar from './Avatar.astro';
+
+interface Props { name: string; km: string; place: string; title: string; role: string; id?: string }
+const { name, km, place, title, role, id } = Astro.props;
+---
+<section class={`chapter-scene chapter-${name}`} id={id} data-scene={name} aria-labelledby={`${name}-title`}>
+  <div class="pin">
+    <header class="sign chapter-sign">
+      <span class="period"><b class="km">KM {km}</b> {place}</span>
+      <h2 id={`${name}-title`}>{title}</h2>
+      <span class="role">{role}</span>
+    </header>
+
+    <svg class="skyline" viewBox="0 0 2600 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 300V180h80v-60h60v90h70V90h90v120h60v-50h80v140h50V60h110v150h70v-90h60v180h80V120h100v90h60v-70h90v160h50V80h120v130h60v-60h70v150h90V110h80v100h70v-80h90v170h60V70h110v140h60v-50h80v140h70V100h90v110h60v-90h100v180h60V130h80v80h70v-60h90v150z" />
+    </svg>
+
+    <div class="track"><slot /></div>
+
+    <div class="road" aria-hidden="true"><div class="lane"></div></div>
+    <Avatar />
+  </div>
+</section>

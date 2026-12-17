@@ -16,13 +16,15 @@ const en = {
     scroll: 'scroll',
   },
   prologue: {
-    period: '2016 – 2022 · Instituto Educação Solidária',
+    km: '2016',
+    place: 'Instituto Educação Solidária · until 2022',
     title: 'Before the code',
     text: 'Six years in administrative operations: spreadsheets, processes and people. In 2022 I closed the folder and opened the editor.',
   },
   lw: {
-    period: '2022 – 2024 · LW Tecnologia',
-    title: 'The vehicle-paperwork lane',
+    km: '2022',
+    place: 'LW Tecnologia · until 2024',
+    title: 'Vehicle debts at scale',
     role: 'Developer I → II → Mid-level: two promotions in 15 months',
     panels: [
       {
@@ -50,18 +52,35 @@ const en = {
     ],
   },
   harve: {
-    period: '2023 – today · Harve',
-    title: 'The classroom lane',
+    km: '2023',
+    place: 'Harve · to date',
+    title: 'In front of the class',
     role: 'Full-stack instructor, running in parallel the whole way',
-    items: [
-      'I teach AI-assisted web development and co-create the course content.',
-      'My modules: Git & GitHub, JavaScript + TypeScript, Node.js and Mobile (PWA and Capacitor).',
-      'One-on-one mentoring and code review, from fundamentals to complete projects.',
-      'Also built edtech products as a full-stack developer (2024 – 2025): React, TypeScript, AWS and generative AI with the OpenAI API.',
+    panels: [
+      {
+        title: 'Teaching how to build with AI',
+        text: 'Since 2023 I teach AI-assisted web development to adult cohorts and take an active part in creating the course content.',
+      },
+      {
+        title: 'My modules',
+        text: 'Git & GitHub, JavaScript + TypeScript, Node.js and Mobile with PWA and Capacitor: from the first commit to an app installed on the phone.',
+      },
+      {
+        title: 'Mentoring and code review',
+        text: 'I mentor students one-on-one and review their code, from fundamentals to complete projects. Explaining technical decisions became part of how I lead.',
+      },
+      {
+        title: 'On the product side too',
+        text: 'From 2024 to 2025 I was also a full-stack developer at Harve: edtech products with React, TypeScript and AWS, and generative AI features with the OpenAI API. I led code reviews and mentored junior developers.',
+      },
     ],
+    board: ['Git & GitHub', 'JS → TS', 'Node.js', 'PWA + Capacitor'],
+    install: 'Install app',
+    review: ['Great function name!', 'What about extracting this?', 'Approved ✓'],
   },
   rapido: {
-    period: '2025 – today · Grupo Rápido Latina',
+    km: '2025',
+    place: 'Grupo Rápido Latina · to date',
     title: 'The distribution center',
     role: 'Senior Software Engineer · Development Lead',
     items: [
@@ -112,13 +131,15 @@ const pt: Dict = {
     scroll: 'role',
   },
   prologue: {
-    period: '2016 – 2022 · Instituto Educação Solidária',
+    km: '2016',
+    place: 'Instituto Educação Solidária · até 2022',
     title: 'Antes do código',
     text: 'Seis anos em rotinas administrativas: planilhas, processos e pessoas. Em 2022 fechei a pasta e abri o editor.',
   },
   lw: {
-    period: '2022 – 2024 · LW Tecnologia',
-    title: 'A faixa da documentação veicular',
+    km: '2022',
+    place: 'LW Tecnologia · até 2024',
+    title: 'Débitos veiculares em escala',
     role: 'Dev I → II → Pleno: duas promoções em 15 meses',
     panels: [
       {
@@ -146,18 +167,35 @@ const pt: Dict = {
     ],
   },
   harve: {
-    period: '2023 – hoje · Harve',
-    title: 'A faixa da sala de aula',
+    km: '2023',
+    place: 'Harve · até hoje',
+    title: 'Na frente da turma',
     role: 'Instrutor full stack, em paralelo durante toda a estrada',
-    items: [
-      'Dou aulas de desenvolvimento web com IA e participo da criação do conteúdo.',
-      'Meus módulos: Git e GitHub, JavaScript + TypeScript, Node.js e Mobile (PWA e Capacitor).',
-      'Mentoria individual e code review, dos fundamentos ao projeto completo.',
-      'Também construí produtos de edtech como dev full stack (2024 – 2025): React, TypeScript, AWS e IA generativa com a API da OpenAI.',
+    panels: [
+      {
+        title: 'Ensinando a construir com IA',
+        text: 'Desde 2023 dou aulas de desenvolvimento web com IA para turmas de adultos e participo ativamente da criação do conteúdo das aulas.',
+      },
+      {
+        title: 'Meus módulos',
+        text: 'Git e GitHub, JavaScript + TypeScript, Node.js e Mobile com PWA e Capacitor: do primeiro commit ao app instalado no celular.',
+      },
+      {
+        title: 'Mentoria e code review',
+        text: 'Acompanho alunos individualmente e reviso o código deles, dos fundamentos ao projeto completo. Explicar decisões técnicas virou parte de como eu lidero.',
+      },
+      {
+        title: 'Também do lado do produto',
+        text: 'Entre 2024 e 2025 também fui dev full stack na Harve: produtos de edtech com React, TypeScript e AWS, e recursos de IA generativa com a API da OpenAI. Liderei code reviews e mentorei devs juniores.',
+      },
     ],
+    board: ['Git e GitHub', 'JS → TS', 'Node.js', 'PWA + Capacitor'],
+    install: 'Instalar app',
+    review: ['Ótimo nome de função!', 'Que tal extrair isso?', 'Aprovado ✓'],
   },
   rapido: {
-    period: '2025 – hoje · Grupo Rápido Latina',
+    km: '2025',
+    place: 'Grupo Rápido Latina · até hoje',
     title: 'O centro de distribuição',
     role: 'Engenheiro de Software Sênior · Líder de Desenvolvimento',
     items: [

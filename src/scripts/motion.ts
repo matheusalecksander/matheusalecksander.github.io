@@ -17,6 +17,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   hero();
   prologue();
   chapterLW();
+  chapterHarve();
   reveals();
 }
 
@@ -38,16 +39,20 @@ function prologue() {
     .from('#pro-code rect', { scaleX: 0, transformOrigin: '0 50%', stagger: 0.1 });
 }
 
-function chapterLW() {
-  const section = document.querySelector<HTMLElement>('.chapter-lw');
+type Hold = { dur: number; build: (tl: gsap.core.Timeline, at: string) => void };
+
+// Capítulo com cena: a seção trava na tela e a trilha anda painel a painel.
+// Um "hold" segura a trilha num painel enquanto a animação dele roda.
+function sceneChapter(name: string, holds: Record<number, Hold> = {}) {
+  const section = document.querySelector<HTMLElement>(`[data-scene="${name}"]`);
   if (!section) return;
   const track = section.querySelector<HTMLElement>('.track')!;
   const sky = section.querySelector<SVGElement>('.skyline')!;
   const lane = section.querySelector<HTMLElement>('.lane')!;
   const avatar = section.querySelector<HTMLElement>('.avatar')!;
-  const pct = section.querySelector('#pl-pct')!;
-  const steps = gsap.utils.toArray<SVGElement>('.chapter-lw .step');
+  const panels = track.children.length;
   const panelX = (i: number) => () => -i * window.innerWidth;
+  const length = panels - 1 + Object.values(holds).reduce((sum, h) => sum + h.dur, 0);
 
   let lastX = 0;
   let stopTimer = 0;
@@ -64,6 +69,35 @@ function chapterLW() {
     lastX = x;
   };
 
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: section,
+      pin: true,
+      start: 'top top',
+      end: () => `+=${window.innerHeight * length}`,
+      scrub: 0.8,
+      invalidateOnRefresh: true,
+      onUpdate,
+    },
+  });
+  for (let i = 1; i < panels; i++) {
+    tl.to(track, { x: panelX(i), duration: 1 });
+    const hold = holds[i];
+    if (hold) {
+      const at = `hold${i}`;
+      tl.addLabel(at);
+      hold.build(tl, at);
+      tl.set({}, {}, `${at}+=${hold.dur}`);
+    }
+  }
+}
+
+function chapterLW() {
+  const section = document.querySelector<HTMLElement>('[data-scene="lw"]');
+  if (!section) return;
+  const pct = section.querySelector('#pl-pct')!;
+  const steps = gsap.utils.toArray<SVGElement>('.chapter-lw .step');
   const lit = (n: number) => () => steps.forEach((s, i) => s.classList.toggle('on', i <= n));
   const progress = { v: 0 };
   // SVG dentro da trilha transformada: anima atributos em vez de transform CSS
@@ -72,43 +106,69 @@ function chapterLW() {
   gsap.set('#pl-bar', { attr: { width: 0 } });
   pct.textContent = '0%';
 
-  // A cena anda até o painel 3, para enquanto o pipeline roda, e segue para o 4.
-  const tl = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: {
-      trigger: section,
-      pin: true,
-      start: 'top top',
-      end: () => `+=${window.innerHeight * 6}`,
-      scrub: 0.8,
-      invalidateOnRefresh: true,
-      onUpdate,
+  sceneChapter('lw', {
+    2: {
+      dur: 3,
+      build: (tl, at) => {
+        tl.call(lit(-1), [], at)
+          .to('#pl-token', { x: 125, duration: 0.35, ease: 'power1.inOut' }, at)
+          .call(lit(0), [], at)
+          .to('#pl-token', { y: 60, scale: 0.6, opacity: 0, transformOrigin: '50% 50%', duration: 0.25 }, `${at}+=0.35`)
+          .call(lit(1), [], `${at}+=0.5`)
+          .to('#pl-flow', { strokeDashoffset: 0.5, duration: 0.4 }, `${at}+=0.5`)
+          .call(lit(2), [], `${at}+=0.7`)
+          .to('#pl-flow', { strokeDashoffset: 0, duration: 0.4 }, `${at}+=0.9`)
+          .call(lit(3), [], `${at}+=1`)
+          .call(lit(4), [], `${at}+=1.3`)
+          .to(spin, { r: 540, duration: 1.2, onUpdate: () => gear.setAttribute('transform', `rotate(${spin.r} 435 150)`) }, `${at}+=1`)
+          .to('#pl-bar', { attr: { width: 510 }, duration: 1.2 }, `${at}+=1`)
+          .to(progress, { v: 100, duration: 1.2, onUpdate: () => { pct.textContent = `${Math.round(progress.v)}%`; } }, `${at}+=1`)
+          .to('.chapter-lw .pl-row', {
+            fill: (_i: number, el: Element) => (el.getAttribute('data-ok') === 'true' ? '#2bc48a' : '#ff5a5f'),
+            stagger: 0.1,
+            duration: 0.1,
+          }, `${at}+=1.05`)
+          .to('#pl-err', { opacity: 1, duration: 0.1 }, `${at}+=2.25`)
+          .to('#pl-err', { x: -375, y: -20, duration: 0.5, ease: 'power1.inOut' }, `${at}+=2.35`);
+      },
     },
   });
-  tl.to(track, { x: panelX(1), duration: 1 })
-    .to(track, { x: panelX(2), duration: 1 })
-    .add('pipeline')
-    .call(lit(-1))
-    .to('#pl-token', { x: 125, duration: 0.35, ease: 'power1.inOut' }, 'pipeline')
-    .call(lit(0), [], 'pipeline')
-    .to('#pl-token', { y: 60, scale: 0.6, opacity: 0, transformOrigin: '50% 50%', duration: 0.25 }, 'pipeline+=0.35')
-    .call(lit(1), [], 'pipeline+=0.5')
-    .to('#pl-flow', { strokeDashoffset: 0.5, duration: 0.4 }, 'pipeline+=0.5')
-    .call(lit(2), [], 'pipeline+=0.7')
-    .to('#pl-flow', { strokeDashoffset: 0, duration: 0.4 }, 'pipeline+=0.9')
-    .call(lit(3), [], 'pipeline+=1')
-    .call(lit(4), [], 'pipeline+=1.3')
-    .to(spin, { r: 540, duration: 1.2, onUpdate: () => gear.setAttribute('transform', `rotate(${spin.r} 435 150)`) }, 'pipeline+=1')
-    .to('#pl-bar', { attr: { width: 510 }, duration: 1.2 }, 'pipeline+=1')
-    .to(progress, { v: 100, duration: 1.2, onUpdate: () => { pct.textContent = `${Math.round(progress.v)}%`; } }, 'pipeline+=1')
-    .to('.chapter-lw .pl-row', {
-      fill: (_i: number, el: Element) => (el.getAttribute('data-ok') === 'true' ? '#2bc48a' : '#ff5a5f'),
-      stagger: 0.1,
-      duration: 0.1,
-    }, 'pipeline+=1.05')
-    .to('#pl-err', { opacity: 1, duration: 0.1 }, 'pipeline+=2.25')
-    .to('#pl-err', { x: -375, y: -20, duration: 0.5, ease: 'power1.inOut' }, 'pipeline+=2.35')
-    .to(track, { x: panelX(3), duration: 1 }, 'pipeline+=3');
+}
+
+function chapterHarve() {
+  const section = document.querySelector<HTMLElement>('[data-scene="harve"]');
+  if (!section) return;
+  const states = gsap.utils.toArray<SVGElement>('.chapter-harve .hb-state');
+  const tabs = gsap.utils.toArray<SVGElement>('.chapter-harve .hb-tab rect');
+  const bubbles = gsap.utils.toArray<SVGElement>('.chapter-harve .hr-bubble');
+  const tabOn = '#2bc48a';
+  const tabOff = '#2b5e4c';
+  gsap.set(states, { opacity: (i: number) => (i === 0 ? 1 : 0) });
+  gsap.set(tabs, { attr: { fill: (i: number) => (i === 0 ? tabOn : tabOff) } });
+  gsap.set(bubbles, { opacity: 0, y: 24 });
+
+  sceneChapter('harve', {
+    // o quadro troca de módulo enquanto a pessoa rola
+    1: {
+      dur: 2.4,
+      build: (tl, at) => {
+        for (let k = 1; k < states.length; k++) {
+          const pos = `${at}+=${k * 0.6}`;
+          tl.to(states[k - 1], { opacity: 0, duration: 0.15 }, pos)
+            .to(states[k], { opacity: 1, duration: 0.15 }, pos)
+            .to(tabs[k - 1], { attr: { fill: tabOff }, duration: 0.15 }, pos)
+            .to(tabs[k], { attr: { fill: tabOn }, duration: 0.15 }, pos);
+        }
+      },
+    },
+    // os comentários do code review aparecem um a um
+    2: {
+      dur: 1.2,
+      build: (tl, at) => {
+        tl.to(bubbles, { opacity: 1, y: 0, duration: 0.25, stagger: 0.35, ease: 'back.out(2)' }, at);
+      },
+    },
+  });
 }
 
 function reveals() {

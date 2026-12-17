@@ -6,7 +6,7 @@ const t = ui[Astro.props.locale].prologue;
 ---
 <section class="prologue" id="prologue" aria-labelledby="prologue-title">
   <div class="sign" data-reveal>
-    <span class="period">{t.period}</span>
+    <span class="period"><b class="km">KM {t.km}</b> {t.place}</span>
     <h2 id="prologue-title">{t.title}</h2>
     <p>{t.text}</p>
   </div>
