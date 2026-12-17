@@ -2,15 +2,15 @@ import type { Locale } from './locale';
 
 const en = {
   meta: {
-    title: 'Matheus Alecksander · Senior Software Engineer',
+    title: 'Matheus Alecksander · Senior Software Engineer, Tech Lead and Instructor',
     description:
       'Senior full-stack software engineer (Node.js, TypeScript, React) and tech lead. A scroll through the road that got me here.',
   },
   nav: { journey: 'Journey', projects: 'Projects', contact: 'Contact', language: 'Language', skip: 'Skip to content' },
   hero: {
-    kicker: 'Senior Software Engineer · Tech Lead',
-    title: ['I build software', 'that moves things.'],
-    lead: 'Node.js, TypeScript and React in production: vehicle paperwork, classrooms and freight. Scroll and ride along the road that got me here.',
+    kicker: 'Matheus Alecksander',
+    title: ['Senior Software Engineer', 'Tech Lead · Instructor'],
+    lead: 'I lead development at a logistics group, looking after the legacy system and the architecture of the new platform, and I’ve taught web development at Harve since 2023. Main stack: Node.js, TypeScript and React.',
     cta: 'Start the journey',
     cv: 'Download CV',
     scroll: 'scroll',
@@ -138,15 +138,15 @@ type Dict = typeof en;
 
 const pt: Dict = {
   meta: {
-    title: 'Matheus Alecksander · Engenheiro de Software Sênior',
+    title: 'Matheus Alecksander · Engenheiro de Software Sênior, Tech Lead e Professor',
     description:
       'Engenheiro de software full stack sênior (Node.js, TypeScript, React) e tech lead. Uma rolagem pela estrada que me trouxe até aqui.',
   },
   nav: { journey: 'Trajetória', projects: 'Projetos', contact: 'Contato', language: 'Idioma', skip: 'Pular para o conteúdo' },
   hero: {
-    kicker: 'Engenheiro de Software Sênior · Tech Lead',
-    title: ['Eu construo software', 'que faz as coisas andarem.'],
-    lead: 'Node.js, TypeScript e React em produção: documentação veicular, sala de aula e transporte de cargas. Role a página e venha pela estrada que me trouxe até aqui.',
+    kicker: 'Matheus Alecksander',
+    title: ['Engenheiro de Software Sênior', 'Tech Lead · Professor'],
+    lead: 'Lidero o desenvolvimento num grupo de logística, cuidando do sistema legado e da arquitetura da plataforma nova, e dou aulas de desenvolvimento web na Harve desde 2023. Stack principal: Node.js, TypeScript e React.',
     cta: 'Começar a viagem',
     cv: 'Baixar CV',
     scroll: 'role',

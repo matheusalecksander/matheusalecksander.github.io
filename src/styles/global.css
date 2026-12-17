@@ -46,8 +46,8 @@ img, svg { display: block; max-width: 100%; }
 
 /* Hero */
 .hero { min-height: 100svh; display: grid; align-content: center; padding: 120px clamp(16px, 6vw, 96px) 80px; position: relative; overflow: hidden; }
-.kicker { color: var(--lane); font: 600 0.85rem var(--text); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 20px; }
-.hero h1 { font-size: clamp(2.8rem, 9vw, 8.5rem); font-weight: 800; }
+.kicker { color: var(--lane); font: 600 0.95rem var(--text); text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 20px; }
+.hero h1 { font-size: clamp(2.2rem, 6.2vw, 6rem); font-weight: 800; }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
 .hero h1 .line > span { display: inline-block; }
 .hero h1 .line:last-child { color: var(--lane); }
