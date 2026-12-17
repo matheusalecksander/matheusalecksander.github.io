@@ -2,15 +2,15 @@ import type { Locale } from './locale';
 
 const en = {
   meta: {
-    title: 'Matheus Alecksander · Senior Software Engineer, Tech Lead and Instructor',
+    title: 'Matheus Alecksander · Senior Software Engineer',
     description:
-      'Senior full-stack software engineer (Node.js, TypeScript, React) and tech lead. A scroll through the road that got me here.',
+      'Senior full-stack software engineer (Node.js, TypeScript, React). A scroll through the road that got me here.',
   },
   nav: { journey: 'Journey', projects: 'Projects', contact: 'Contact', language: 'Language', skip: 'Skip to content' },
   hero: {
     kicker: 'Matheus Alecksander',
-    title: ['Senior Software Engineer', 'Tech Lead · Instructor'],
-    lead: 'I lead development at a logistics group, looking after the legacy system and the architecture of the new platform, and I’ve taught web development at Harve since 2023. Main stack: Node.js, TypeScript and React.',
+    title: ['Senior Software', 'Engineer'],
+    lead: 'At a logistics group, I look after the legacy system and the architecture of the new platform, and I’ve taught web development at Harve since 2023. Main stack: Node.js, TypeScript and React.',
     cta: 'Start the journey',
     cv: 'Download CV',
     scroll: 'scroll',
@@ -91,7 +91,7 @@ const en = {
     panels: [
       {
         title: 'Leading the team and the infrastructure',
-        text: 'I lead the dev team and own the infrastructure on DigitalOcean. When I arrived, the legacy PHP system went down 2–3 times a day; I optimized servers and the database, tuned queries and added indexes. Operations haven’t reported an outage in over 8 months.',
+        text: 'I lead the dev team and own the infrastructure. When I arrived, the legacy PHP system ran on a single VPS at Locaweb and went down 2–3 times a day. I migrated it to DigitalOcean, tuned the servers and database, improved queries and added indexes. Operations haven’t reported an outage in over 8 months.',
       },
       {
         title: 'From 15% to 80%+ on the first try',
@@ -132,7 +132,7 @@ const en = {
   },
   contact: {
     title: 'Next stop: your team?',
-    text: 'I’m open to senior full-stack and tech lead roles, remote.',
+    text: 'I’m open to remote senior full-stack roles.',
     email: 'Email me',
     cv: 'Download CV',
   },
@@ -143,15 +143,15 @@ type Dict = typeof en;
 
 const pt: Dict = {
   meta: {
-    title: 'Matheus Alecksander · Engenheiro de Software Sênior, Tech Lead e Professor',
+    title: 'Matheus Alecksander · Engenheiro de Software Sênior',
     description:
-      'Engenheiro de software full stack sênior (Node.js, TypeScript, React) e tech lead. Uma rolagem pela estrada que me trouxe até aqui.',
+      'Engenheiro de software full stack sênior (Node.js, TypeScript, React). Uma rolagem pela estrada que me trouxe até aqui.',
   },
   nav: { journey: 'Trajetória', projects: 'Projetos', contact: 'Contato', language: 'Idioma', skip: 'Pular para o conteúdo' },
   hero: {
     kicker: 'Matheus Alecksander',
-    title: ['Engenheiro de Software Sênior', 'Tech Lead · Professor'],
-    lead: 'Lidero o desenvolvimento num grupo de logística, cuidando do sistema legado e da arquitetura da plataforma nova, e dou aulas de desenvolvimento web na Harve desde 2023. Stack principal: Node.js, TypeScript e React.',
+    title: ['Engenheiro de Software', 'Sênior'],
+    lead: 'Num grupo de logística, cuido do sistema legado e da arquitetura da plataforma nova, e dou aulas de desenvolvimento web na Harve desde 2023. Stack principal: Node.js, TypeScript e React.',
     cta: 'Começar a viagem',
     cv: 'Baixar CV',
     scroll: 'role',
@@ -232,7 +232,7 @@ const pt: Dict = {
     panels: [
       {
         title: 'Liderando o time e a infraestrutura',
-        text: 'Lidero o time de dev e respondo pela infra na DigitalOcean. Quando cheguei, o sistema legado em PHP caía 2 a 3 vezes por dia; otimizei servidores e banco, melhorei consultas e criei índices. Há mais de 8 meses a operação não reclama de queda.',
+        text: 'Lidero o time de dev e respondo pela infra. Quando cheguei, o sistema legado em PHP rodava numa VPS na Locaweb e caía 2 a 3 vezes por dia. Migrei tudo para a DigitalOcean, otimizei servidores e banco, melhorei consultas e criei índices. Há mais de 8 meses a operação não reclama de queda.',
       },
       {
         title: 'De 15% para 80%+ na primeira tentativa',
@@ -273,7 +273,7 @@ const pt: Dict = {
   },
   contact: {
     title: 'Próxima parada: o seu time?',
-    text: 'Estou aberto a vagas de full stack sênior e tech lead, remotas.',
+    text: 'Estou aberto a vagas remotas de full stack sênior.',
     email: 'Mande um e-mail',
     cv: 'Baixar CV',
   },
