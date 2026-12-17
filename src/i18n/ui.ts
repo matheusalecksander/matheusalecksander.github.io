@@ -4,13 +4,13 @@ const en = {
   meta: {
     title: 'Matheus Alecksander · Full-Stack Software Engineer',
     description:
-      'Senior full-stack software engineer (Node.js, TypeScript, React). A scroll through the road that got me here.',
+      'Senior full-stack software engineer with 4+ years of experience (Node.js, TypeScript, React). A scroll through the road that got me here.',
   },
   nav: { journey: 'Journey', projects: 'Projects', contact: 'Contact', language: 'Language', skip: 'Skip to content' },
   hero: {
     kicker: 'Matheus Alecksander',
     title: ['Full-Stack', 'Software Engineer'],
-    lead: 'I’m a senior engineer at a logistics group, where I look after the legacy system and the architecture of the new platform. I’ve also taught web development at Harve since 2023. Main stack: Node.js, TypeScript and React.',
+    lead: 'I’m a senior engineer with 4+ years of experience. At a logistics group, I look after the legacy system and the architecture of the new platform, and I’ve taught web development at Harve since 2023. Main stack: Node.js, TypeScript and React.',
     cta: 'Start the journey',
     cv: 'Download CV',
     scroll: 'scroll',
@@ -147,13 +147,13 @@ const pt: Dict = {
   meta: {
     title: 'Matheus Alecksander · Engenheiro de Software Fullstack',
     description:
-      'Engenheiro de software full stack sênior (Node.js, TypeScript, React). Uma rolagem pela estrada que me trouxe até aqui.',
+      'Engenheiro de software full stack sênior, com mais de 4 anos de experiência (Node.js, TypeScript, React). Uma rolagem pela estrada que me trouxe até aqui.',
   },
   nav: { journey: 'Trajetória', projects: 'Projetos', contact: 'Contato', language: 'Idioma', skip: 'Pular para o conteúdo' },
   hero: {
     kicker: 'Matheus Alecksander',
     title: ['Engenheiro de Software', 'Fullstack'],
-    lead: 'Sou engenheiro sênior num grupo de logística, onde cuido do sistema legado e da arquitetura da plataforma nova. Também dou aulas de desenvolvimento web na Harve desde 2023. Stack principal: Node.js, TypeScript e React.',
+    lead: 'Sou engenheiro sênior, com mais de 4 anos de experiência. Num grupo de logística, cuido do sistema legado e da arquitetura da plataforma nova, e dou aulas de desenvolvimento web na Harve desde 2023. Stack principal: Node.js, TypeScript e React.',
     cta: 'Começar a viagem',
     cv: 'Baixar CV',
     scroll: 'role',
