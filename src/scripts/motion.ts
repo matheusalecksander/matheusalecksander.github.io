@@ -18,6 +18,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   prologue();
   chapterLW();
   chapterHarve();
+  chapterRapido();
   reveals();
 }
 
@@ -166,6 +167,50 @@ function chapterHarve() {
       dur: 1.2,
       build: (tl, at) => {
         tl.to(bubbles, { opacity: 1, y: 0, duration: 0.25, stagger: 0.35, ease: 'back.out(2)' }, at);
+      },
+    },
+  });
+}
+
+function chapterRapido() {
+  const section = document.querySelector<HTMLElement>('[data-scene="rapido"]');
+  if (!section) return;
+  const q = (sel: string) => gsap.utils.toArray<SVGElement>(`.chapter-rapido ${sel}`);
+  const count = section.querySelector('.rp-count')!;
+  const pct = { v: 0 };
+  gsap.set(q('.rp-notif'), { opacity: 0, y: 12 });
+  gsap.set(q('.rp-node'), { opacity: 0, y: 12 });
+  gsap.set(q('.rp-ok'), { opacity: 0, y: 12 });
+  gsap.set(q('.rp-laser'), { opacity: 0 });
+  count.textContent = '+0%';
+
+  sceneChapter('rapido', {
+    // pacotes andam na esteira e os status chegam no celular do cliente
+    1: {
+      dur: 1.6,
+      build: (tl, at) => {
+        tl.to(q('.rp-boxes'), { x: 120, duration: 1.4 }, at)
+          .to(q('.rp-notif'), { opacity: 1, y: 0, duration: 0.25, stagger: 0.4 }, `${at}+=0.2`)
+          .to(pct, { v: 85, duration: 1.4, onUpdate: () => { count.textContent = `+${Math.round(pct.v)}%`; } }, at);
+      },
+    },
+    // as frentes da plataforma se ligam ao centro
+    2: {
+      dur: 1.2,
+      build: (tl, at) => {
+        tl.to(q('.rp-link'), { strokeDashoffset: 0, duration: 0.4, stagger: 0.12 }, at)
+          .to(q('.rp-node'), { opacity: 1, y: 0, duration: 0.3, stagger: 0.12 }, `${at}+=0.2`);
+      },
+    },
+    // o comprovante entra no scanner e sai aprovado
+    3: {
+      dur: 1.4,
+      build: (tl, at) => {
+        tl.to(q('.rp-receipt'), { x: 215, duration: 0.5, ease: 'power1.inOut' }, at)
+          .to(q('.rp-laser'), { opacity: 1, duration: 0.05 }, `${at}+=0.5`)
+          .to(q('.rp-laser'), { attr: { y: 286 }, duration: 0.4, repeat: 1, yoyo: true }, `${at}+=0.5`)
+          .to(q('.rp-laser'), { opacity: 0, duration: 0.05 }, `${at}+=1.3`)
+          .to(q('.rp-ok'), { opacity: 1, y: 0, duration: 0.2, ease: 'back.out(2)' }, `${at}+=1.2`);
       },
     },
   });

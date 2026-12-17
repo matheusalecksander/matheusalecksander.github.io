@@ -83,14 +83,33 @@ const en = {
     place: 'Grupo Rápido Latina · to date',
     title: 'The distribution center',
     role: 'Senior Software Engineer · Development Lead',
-    items: [
-      'Lead the development team: architecture, standards, code review and delivery planning.',
-      'Redesigned status-update delivery with Node.js/TypeScript workers: +85% of client status updates delivered.',
-      'Architecture of a new operations platform: partner payouts, pricing engine, ERP integration, portal, dashboard and mobile app.',
-      'AI delivery-proof validation: OCR and computer vision, 86% verdict accuracy, rolled out in shadow mode.',
+    panels: [
+      {
+        title: 'Leading the team',
+        text: 'I lead the group’s development team: architecture decisions, coding standards, code review and delivery planning, plus the DigitalOcean infrastructure with Docker and CI/CD.',
+      },
+      {
+        title: '+85% status updates delivered',
+        text: 'I redesigned the status-update delivery architecture with Node.js/TypeScript microservices and background workers. The delivery rate of client status updates went up 85%.',
+      },
+      {
+        title: 'A brand-new operations platform',
+        text: 'I own the architecture of a new platform: partner payouts, pricing engine, ERP integration, web portal, operations dashboard and mobile app.',
+      },
+      {
+        title: 'AI checking delivery proofs',
+        text: 'A service that validates photos of delivery receipts with OCR and computer vision: 86% accuracy on real cases, rolled out in shadow mode before operations relied on it.',
+      },
+    ],
+    statuses: ['Picked up', 'In transit', 'Delivered'],
+    hub: { center: 'Platform', nodes: ['Payouts', 'Pricing', 'ERP', 'Portal', 'Dashboard', 'App'] },
+    scan: { ok: 'approved ✓', shadow: 'shadow mode' },
+    stats: [
+      ['+85%', 'client status updates delivered'],
+      ['86%', 'accuracy validating delivery proofs'],
+      ['6', 'fronts in the new platform'],
     ],
   },
-  upcoming: 'Scene under construction',
   projects: {
     title: 'Side projects',
     lead: 'Things I build on my own time, to learn and to be useful.',
@@ -198,14 +217,33 @@ const pt: Dict = {
     place: 'Grupo Rápido Latina · até hoje',
     title: 'O centro de distribuição',
     role: 'Engenheiro de Software Sênior · Líder de Desenvolvimento',
-    items: [
-      'Lidero o time de desenvolvimento: arquitetura, padrões, code review e planejamento de entregas.',
-      'Redesenhei o envio de atualizações de status com workers em Node.js/TypeScript: +85% de status entregues aos clientes.',
-      'Arquitetura de uma nova plataforma de operações: repasse a parceiros, motor de precificação, integração com ERP, portal, dashboard e app.',
-      'Validação de comprovantes de entrega com IA: OCR e visão computacional, 86% de acerto, implantada em modo sombra.',
+    panels: [
+      {
+        title: 'Liderando o time',
+        text: 'Lidero o time de desenvolvimento do grupo: decisões de arquitetura, padrões de código, code review e planejamento das entregas, além da infraestrutura na DigitalOcean com Docker e CI/CD.',
+      },
+      {
+        title: '+85% de status entregues',
+        text: 'Redesenhei a arquitetura de envio de atualizações de status com microsserviços e workers em Node.js/TypeScript. A taxa de status entregues aos clientes subiu 85%.',
+      },
+      {
+        title: 'Uma plataforma de operações nova',
+        text: 'Sou responsável pela arquitetura de uma nova plataforma: repasse a parceiros, motor de precificação, integração com ERP, portal web, dashboard de operações e app mobile.',
+      },
+      {
+        title: 'IA conferindo comprovantes',
+        text: 'Um serviço que valida fotos de comprovantes de entrega com OCR e visão computacional: 86% de acerto em casos reais, implantado em modo sombra antes de a operação confiar nele.',
+      },
+    ],
+    statuses: ['Coletado', 'Em trânsito', 'Entregue'],
+    hub: { center: 'Plataforma', nodes: ['Repasse', 'Precificação', 'ERP', 'Portal', 'Dashboard', 'App'] },
+    scan: { ok: 'aprovado ✓', shadow: 'modo sombra' },
+    stats: [
+      ['+85%', 'de status entregues aos clientes'],
+      ['86%', 'de acerto na validação de comprovantes'],
+      ['6', 'frentes na nova plataforma'],
     ],
   },
-  upcoming: 'Cenário em construção',
   projects: {
     title: 'Projetos paralelos',
     lead: 'O que eu construo no meu tempo, para aprender e para ser útil.',

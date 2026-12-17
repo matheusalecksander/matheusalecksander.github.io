@@ -1,0 +1,113 @@
+---
+import type { Locale } from '../i18n/locale';
+import { ui } from '../i18n/ui';
+import SceneChapter from './SceneChapter.astro';
+
+interface Props { locale: Locale }
+const t = ui[Astro.props.locale].rapido;
+const [p1, p2, p3, p4] = t.panels;
+const orange = 'var(--rapido)';
+const red = '#d7090f';
+// nós do hub em volta do centro (320, 180)
+const hubNodes = t.hub.nodes.map((label, i) => {
+  const a = (-90 + i * 60) * (Math.PI / 180);
+  return { label, x: 320 + Math.cos(a) * 225, y: 180 + Math.sin(a) * 125 };
+});
+const boxes = [70, 190, 310];
+---
+<SceneChapter name="rapido" km={t.km} place={t.place} title={t.title} role={t.role}>
+  <article class="panel">
+    <div class="card"><span class="num">01</span><h3>{p1.title}</h3><p>{p1.text}</p></div>
+    <svg class="scene" viewBox="0 0 640 360" aria-hidden="true">
+      <rect x="40" y="110" width="560" height="250" rx="6" fill="#2b2219" />
+      <path d="M28 114l292-60 292 60z" fill="#3a2d21" />
+      <rect x="230" y="70" width="180" height="34" rx="6" fill={red} />
+      <text x="320" y="94" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="19" fill="#fff">RÁPIDO</text>
+      {[90, 250, 410].map((x) => (
+        <g>
+          <rect x={x} y="226" width="130" height="134" rx="4" fill="#1a1510" />
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => <rect x={x + 6} y={232 + i * 15} width="118" height="9" rx="2" fill="#4a3a2a" />)}
+        </g>
+      ))}
+      <rect x="70" y="132" width="150" height="76" rx="6" fill="#f5f1e8" />
+      {[0, 1, 2].map((c) => (
+        <g>
+          <rect x={78 + c * 48} y="140" width="42" height="8" rx="3" fill="#c9c3b6" />
+          {[0, 1].map((r) => <rect x={80 + c * 48} y={154 + r * 22} width="38" height="16" rx="3" fill={[orange, '#4c7dff', '#2bc48a'][c]} opacity={r ? 0.6 : 1} />)}
+        </g>
+      ))}
+      <g class="float" style="--d:.4s">
+        <rect x="430" y="140" width="150" height="54" rx="10" fill="#1c2130" />
+        <text x="505" y="164" text-anchor="middle" font-family="Inter" font-weight="700" font-size="12" fill="#e8e9ee">Docker · CI/CD</text>
+        <text x="505" y="182" text-anchor="middle" font-family="Inter" font-size="11" fill="#a3a9b6">DigitalOcean</text>
+      </g>
+    </svg>
+  </article>
+
+  <article class="panel">
+    <div class="card"><span class="num">02</span><h3>{p2.title}</h3><p>{p2.text}</p></div>
+    <svg class="scene" viewBox="0 0 640 360" aria-hidden="true">
+      <rect x="20" y="300" width="440" height="16" rx="8" fill="#3a3f4c" />
+      {[40, 100, 160, 220, 280, 340, 400, 440].map((x) => <circle cx={x} cy="308" r="5" fill="#1d212b" />)}
+      <rect x="40" y="316" width="10" height="44" fill="#2a2f3b" /><rect x="430" y="316" width="10" height="44" fill="#2a2f3b" />
+      <g class="rp-boxes">
+        {boxes.map((x, i) => (
+          <g>
+            <rect x={x} y="236" width="96" height="64" rx="6" fill="#c8915a" />
+            <rect x={x + 40} y="236" width="16" height="64" fill="#b07a45" />
+            <rect x={x + 8} y="208" width="80" height="22" rx="11" fill={[orange, '#4c7dff', '#2bc48a'][i]} />
+            <text x={x + 48} y="223" text-anchor="middle" font-family="Inter" font-weight="700" font-size="10" fill="#111">{t.statuses[i]}</text>
+          </g>
+        ))}
+      </g>
+      <rect x="490" y="120" width="130" height="230" rx="20" fill="#10141f" stroke="#e8e3d8" stroke-width="4" />
+      <text class="rp-count" x="555" y="100" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="44" fill={orange}>+85%</text>
+      {t.statuses.map((label, i) => (
+        <g class="rp-notif">
+          <rect x="502" y={146 + i * 52} width="106" height="42" rx="10" fill="#1c2130" />
+          <circle cx="520" cy={167 + i * 52} r="7" fill={[orange, '#4c7dff', '#2bc48a'][i]} />
+          <text x="533" y={171 + i * 52} font-family="Inter" font-weight="600" font-size="11" fill="#e8e9ee">{label}</text>
+        </g>
+      ))}
+    </svg>
+  </article>
+
+  <article class="panel">
+    <div class="card"><span class="num">03</span><h3>{p3.title}</h3><p>{p3.text}</p></div>
+    <svg class="scene" viewBox="0 0 640 360" aria-hidden="true">
+      {hubNodes.map((n) => <path class="rp-link" d={`M320 180L${n.x} ${n.y}`} stroke={orange} stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />)}
+      <circle cx="320" cy="180" r="58" fill={orange} />
+      <text x="320" y="186" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="17" fill="#111">{t.hub.center}</text>
+      {hubNodes.map((n) => (
+        <g class="rp-node">
+          <rect x={n.x - 62} y={n.y - 19} width="124" height="38" rx="19" fill="#f5f1e8" />
+          <text x={n.x} y={n.y + 5} text-anchor="middle" font-family="Inter" font-weight="700" font-size="13" fill="#111">{n.label}</text>
+        </g>
+      ))}
+    </svg>
+  </article>
+
+  <article class="panel">
+    <div class="card">
+      <span class="num">04</span><h3>{p4.title}</h3><p>{p4.text}</p>
+      <div class="stats">{t.stats.map(([n, l]) => <div><b>{n}</b><span>{l}</span></div>)}</div>
+    </div>
+    <svg class="scene" viewBox="0 0 640 360" aria-hidden="true">
+      <rect x="20" y="300" width="600" height="16" rx="8" fill="#3a3f4c" />
+      <path d="M260 300V90h140v210h-22V112h-96v188z" fill="#2b2f3a" />
+      <rect x="282" y="112" width="96" height="10" fill={orange} opacity=".8" />
+      <g class="rp-receipt">
+        <rect x="60" y="196" width="110" height="104" rx="4" fill="#f5f1e8" />
+        {[0, 1, 2].map((i) => <rect x="72" y={210 + i * 14} width={[80, 60, 70][i]} height="6" rx="3" fill="#c9c3b6" />)}
+        <path d="M74 274c10-14 18 8 26-4s14-12 20 2 14-6 22-2" stroke="#1d3b8f" stroke-width="3" fill="none" stroke-linecap="round" />
+      </g>
+      <rect class="rp-laser" x="282" y="130" width="96" height="4" fill={red} />
+      <g class="rp-ok">
+        <rect x="430" y="150" width="170" height="46" rx="23" fill="#2bc48a" />
+        <text x="515" y="179" text-anchor="middle" font-family="Inter" font-weight="800" font-size="16" fill="#06231a">{t.scan.ok}</text>
+        <rect x="455" y="206" width="120" height="26" rx="13" fill="none" stroke="#a3a9b6" stroke-dasharray="4 4" />
+        <text x="515" y="224" text-anchor="middle" font-family="Inter" font-weight="600" font-size="12" fill="#a3a9b6">{t.scan.shadow}</text>
+      </g>
+    </svg>
+  </article>
+</SceneChapter>

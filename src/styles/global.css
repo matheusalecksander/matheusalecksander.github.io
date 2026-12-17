@@ -78,6 +78,7 @@ img, svg { display: block; max-width: 100%; }
 /* Capítulo com cena horizontal */
 .chapter-scene { --accent: var(--lw); position: relative; background: radial-gradient(120% 80% at 50% 0%, #141a2b, var(--bg) 70%); }
 .chapter-scene .pin { position: relative; overflow: hidden; }
+.chapter-rapido { --accent: var(--rapido); --sky: #33261a; background: radial-gradient(120% 80% at 50% 0%, #2a1c10, var(--bg) 70%); }
 .chapter-harve { --accent: var(--harve); --sky: #15302a; background: radial-gradient(120% 80% at 50% 0%, #10241f, var(--bg) 70%); }
 .chapter-scene .chapter-sign { padding: 110px clamp(16px, 6vw, 96px) 24px; }
 .track { display: flex; flex-direction: column; }
@@ -132,14 +133,6 @@ img, svg { display: block; max-width: 100%; }
 .step.on { fill: var(--lw); stroke: #8fb0ff; }
 .step-label { font: 600 14px var(--text); fill: var(--ink); text-anchor: middle; }
 
-/* Capítulos só com texto (cenas futuras) */
-.chapter-lite { padding: 16vh clamp(16px, 6vw, 96px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; border-top: 1px solid #1c202a; }
-.chapter-lite.harve { --accent: var(--harve); }
-.chapter-lite.rapido { --accent: var(--rapido); }
-.chapter-lite ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
-.chapter-lite li { padding: 16px 18px 16px 22px; border-left: 3px solid var(--accent); background: var(--bg-2); border-radius: 0 12px 12px 0; color: #d7d9df; }
-.badge { justify-self: start; align-self: start; line-height: 1; margin-top: 18px; font: 600 0.72rem var(--text); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); border: 1px dashed #3a4050; border-radius: 999px; padding: 6px 12px; }
-@media (max-width: 800px) { .chapter-lite { grid-template-columns: 1fr; } }
 
 /* Projetos */
 .projects { padding: 16vh clamp(16px, 6vw, 96px); border-top: 1px solid #1c202a; }
