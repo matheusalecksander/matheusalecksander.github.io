@@ -13,7 +13,10 @@ const t = ui[Astro.props.locale].projects;
         <h3>{p.name}</h3>
         <p>{p.text}</p>
         <ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul>
-        <a href={p.link} target="_blank" rel="noopener">{p.linkLabel} ↗</a>
+        <div class="project-links">
+          <a href={p.live} target="_blank" rel="noopener">{p.liveLabel} ↗</a>
+          <a href={p.link} target="_blank" rel="noopener">{p.linkLabel} ↗</a>
+        </div>
       </article>
     ))}
   </div>

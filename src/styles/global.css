@@ -144,7 +144,8 @@ img, svg { display: block; max-width: 100%; }
 .project p { color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
 .tags li { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: #1c2130; color: #c9cdd6; }
-.project a { color: var(--lane); font-weight: 600; justify-self: start; }
+.project-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.project a { color: var(--lane); font-weight: 600; }
 
 /* Contato */
 .contact { padding: 18vh clamp(16px, 6vw, 96px) 10vh; text-align: center; display: grid; justify-items: center; gap: 18px; background: radial-gradient(60% 60% at 50% 100%, #2a2410, var(--bg)); }
