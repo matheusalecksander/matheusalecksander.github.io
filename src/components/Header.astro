@@ -1,0 +1,41 @@
+---
+import { LOCALES, type Locale } from '../i18n/locale';
+import { ui } from '../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale].nav;
+const labels: Record<Locale, string> = { pt: 'PT', en: 'EN' };
+const names: Record<Locale, string> = { pt: 'Português', en: 'English' };
+---
+<a class="skip" href="#main">{t.skip}</a>
+<header class="site-header">
+  <a class="brand" href={`/${locale}/`}>Matheus<span>.</span></a>
+  <nav aria-label="Main">
+    <a href="#prologue">{t.journey}</a>
+    <a href="#projects">{t.projects}</a>
+    <a href="#contact">{t.contact}</a>
+  </nav>
+  <div class="lang" role="group" aria-label={t.language}>
+    {LOCALES.map((l) => (
+      <a
+        href={`/${l}/`}
+        hreflang={l}
+        lang={l}
+        data-lang={l}
+        aria-current={l === locale ? 'true' : undefined}
+        title={names[l]}
+      >{labels[l]}</a>
+    ))}
+  </div>
+</header>
+
+<script>
+  import { STORAGE_KEY } from '../i18n/locale';
+  // a escolha manual vale mais que o idioma do navegador nas próximas visitas
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
+    a.addEventListener('click', () => {
+      try { localStorage.setItem(STORAGE_KEY, a.dataset.lang!); } catch {}
+    }),
+  );
+</script>

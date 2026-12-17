@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+import { LOCALES, type Locale } from '../i18n/locale';
+
+interface Props { locale: Locale; title: string; description: string }
+const { locale, title, description } = Astro.props;
+const htmlLang = locale === 'pt' ? 'pt-BR' : 'en';
+---
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={l === 'pt' ? 'pt-BR' : 'en'} href={`/${l}/`} />)}
+    <link rel="alternate" hreflang="x-default" href="/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,147 @@
+---
+import type { Locale } from '../i18n/locale';
+import { ui } from '../i18n/ui';
+import Avatar from './Avatar.astro';
+
+interface Props { locale: Locale }
+const t = ui[Astro.props.locale].lw;
+const [p1, p2, p3, p4] = t.panels;
+const pl = t.pipeline;
+const nodes = [60, 185, 310, 435, 570];
+const rows = [true, true, false, true, true, true, false, true, true, true];
+---
+<section class="chapter-scene chapter-lw" id="journey" aria-labelledby="lw-title">
+  <div class="pin">
+    <header class="sign chapter-sign">
+      <span class="period">{t.period}</span>
+      <h2 id="lw-title">{t.title}</h2>
+      <span class="role">{t.role}</span>
+    </header>
+
+    <svg class="skyline" viewBox="0 0 2600 300" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#1a2236" d="M0 300V180h80v-60h60v90h70V90h90v120h60v-50h80v140h50V60h110v150h70v-90h60v180h80V120h100v90h60v-70h90v160h50V80h120v130h60v-60h70v150h90V110h80v100h70v-80h90v170h60V70h110v140h60v-50h80v140h70V100h90v110h60v-90h100v180h60V130h80v80h70v-60h90v150z" />
+    </svg>
+
+    <div class="track">
+      <article class="panel">
+        <div class="card" data-card>
+          <span class="num">01</span>
+          <h3>{p1.title}</h3>
+          <p>{p1.text}</p>
+        </div>
+        <svg class="scene" viewBox="0 0 640 360" aria-hidden="true">
+          <defs>
+            <symbol id="car" viewBox="0 0 170 74">
+              <path d="M10 44c0-8 6-12 14-14l24-6 22-16c5-3 10-4 16-4h34c7 0 12 3 16 8l14 16 10 2c8 2 10 7 10 13v9c0 3-2 5-5 5H15c-3 0-5-2-5-5z" fill="currentColor" />
+              <path d="M66 26l18-13h28v13zM118 13h10c3 0 6 1 8 4l8 9h-26z" fill="#cfe0ff" opacity=".85" />
+              <circle cx="44" cy="62" r="12" fill="#111" /><circle cx="44" cy="62" r="5" fill="#666" />
+              <circle cx="134" cy="62" r="12" fill="#111" /><circle cx="134" cy="62" r="5" fill="#666" />
+              <rect x="150" y="40" width="10" height="6" rx="2" fill="#ffe28a" />
+            </symbol>
+          </defs>
+          <rect x="330" y="96" width="260" height="264" rx="6" fill="#1f2a44" />
+          <path d="M318 100l142-56 142 56z" fill="#273555" />
+          <rect x="380" y="112" width="160" height="34" rx="6" fill="var(--lw)" />
+          <text x="460" y="136" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="20" fill="#fff">DETRAN</text>
+          {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <rect x={352 + c * 58} y={166 + r * 44} width="38" height="26" rx="3" fill="#33446b" />))}
+          <rect x="430" y="300" width="60" height="60" rx="4" fill="#111827" />
+          <use href="#car" x="40" y="270" width="230" height="100" color="#e94e3c" />
+          <rect x="216" y="324" width="44" height="16" rx="3" fill="#f5f1e8" stroke="#1d3b8f" stroke-width="2" />
+          <text x="238" y="336" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="#1d3b8f">LWT2O22</text>
+          <g class="float" style="--d:0s"><rect x="80" y="150" width="78" height="38" rx="8" fill="#ffc531" transform="rotate(-8 119 169)" /><text x="119" y="174" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="17" fill="#111" transform="rotate(-8 119 169)">IPVA</text></g>
+          <g class="float" style="--d:.6s"><rect x="186" y="110" width="84" height="38" rx="8" fill="#f5f1e8" transform="rotate(6 228 129)" /><text x="228" y="134" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="17" fill="#111" transform="rotate(6 228 129)">CRLV</text></g>
+          <g class="float" style="--d:1.2s"><rect x="150" y="200" width="110" height="38" rx="8" fill="var(--lw)" transform="rotate(-3 205 219)" /><text x="205" y="224" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="15" fill="#fff" transform="rotate(-3 205 219)">PLACA ✓</text></g>
+        </svg>
+      </article>
+
+      <article class="panel">
+        <div class="card" data-card>
+          <span class="num">02</span>
+          <h3>{p2.title}</h3>
+          <p>{p2.text}</p>
+        </div>
+        <svg class="scene" viewBox="0 0 640 360" aria-hidden="true">
+          <rect x="30" y="150" width="240" height="150" rx="10" fill="#e8e3d8" />
+          <rect x="42" y="162" width="216" height="126" rx="4" fill="#10141f" />
+          <path d="M10 300h280l-16 18H26z" fill="#c9c3b6" />
+          <text x="56" y="186" font-family="Bricolage Grotesque" font-weight="800" font-size="14" fill="var(--lw)">LW Débitos</text>
+          {[['IPVA 2024', '✓', '#2bc48a'], ['Licenciamento', '✓', '#2bc48a'], ['Multa #4821', '…', '#ffc531']].map(([k, v, c], i) => (
+            <g>
+              <rect x="56" y={198 + i * 28} width="188" height="22" rx="5" fill="#1b2232" />
+              <text x="66" y={213 + i * 28} font-family="Inter" font-size="11" fill="#d7d9df">{k}</text>
+              <text x="232" y={214 + i * 28} text-anchor="end" font-family="Inter" font-weight="700" font-size="13" fill={c}>{v}</text>
+            </g>
+          ))}
+          <path class="dash" d="M270 210 C 330 150, 360 150, 400 170" fill="none" stroke="var(--lane)" stroke-width="3" stroke-dasharray="8 8" />
+          <path d="M400 360V200h220v160z" fill="#1f2a44" />
+          <path d="M390 204l120-60 120 60z" fill="#273555" />
+          {[0, 1, 2, 3].map((i) => <rect x={418 + i * 52} y="220" width="26" height="120" rx="4" fill="#33446b" />)}
+          <rect x="440" y="174" width="140" height="22" rx="5" fill="#ffc531" />
+          <text x="510" y="190" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="14" fill="#111">BANCO</text>
+          <text x="510" y="356" text-anchor="middle" font-family="Inter" font-size="11" fill="#8fa0c4">{t.payments}</text>
+          <g class="float" style="--d:.3s"><circle cx="330" cy="110" r="22" fill="#ffc531" /><text x="330" y="118" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="22" fill="#111">$</text></g>
+        </svg>
+      </article>
+
+      <article class="panel">
+        <div class="card" data-card>
+          <span class="num">03</span>
+          <h3>{p3.title}</h3>
+          <p>{p3.text}</p>
+        </div>
+        <svg class="scene pipeline" viewBox="0 0 640 360" aria-hidden="true">
+          <path d={`M${nodes[0]} 150H${nodes[4]}`} stroke="#2a3246" stroke-width="10" stroke-linecap="round" />
+          <path id="pl-flow" d={`M${nodes[0]} 150H${nodes[4]}`} stroke="var(--lw)" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+          {nodes.map((x, i) => (
+            <g>
+              <rect class="step" data-step={i} x={x - 42} y="108" width="84" height="84" rx="20" stroke-width="2" />
+              <text class="step-label" x={x} y="220">{pl.steps[i]}</text>
+            </g>
+          ))}
+          <g fill="#f5f1e8">
+            <path d={`M${nodes[0] - 16} 128h22l10 10v34h-32z`} /><path d={`M${nodes[0] - 10} 146h20M${nodes[0] - 10} 154h20M${nodes[0] - 10} 162h20`} stroke="#2bc48a" stroke-width="3" />
+            <path d={`M${nodes[1] - 20} 132h40l-6 40h-28z`} /><ellipse cx={nodes[1]} cy="132" rx="20" ry="6" fill="#ffc531" />
+            {[0, 1, 2].map((i) => <rect x={nodes[2] - 22 + i * 4} y={130 + i * 10} width="36" height="16" rx="3" opacity={1 - i * 0.25} />)}
+            <g id="pl-gear"><circle cx={nodes[3]} cy="150" r="18" /><circle cx={nodes[3]} cy="150" r="7" fill="#1f2534" />{[0, 45, 90, 135].map((a) => <rect x={nodes[3] - 4} y="126" width="8" height="48" rx="2" transform={`rotate(${a} ${nodes[3]} 150)`} />)}</g>
+            <rect x={nodes[4] - 24} y="128" width="48" height="40" rx="5" /><rect x={nodes[4] - 24} y="128" width="48" height="9" rx="4" fill="#ffc531" /><path d={`M${nodes[4] - 12} 158l8-10 6 6 10-12`} stroke="var(--lw)" stroke-width="3" fill="none" />
+          </g>
+          <g id="pl-token"><path d={`M${nodes[0] - 11} 70h15l7 7v23h-22z`} fill="#2bc48a" /><path d={`M${nodes[0] - 6} 84h12M${nodes[0] - 6} 90h12`} stroke="#0b3" stroke-width="2" /></g>
+          <g id="pl-err" opacity="0"><path d={`M${nodes[3] - 13} 66h17l8 8v28h-25z`} fill="var(--err)" /><text x={nodes[3]} y="122" text-anchor="middle" font-family="Inter" font-weight="700" font-size="11" fill="var(--err)">{pl.errors}</text></g>
+          <rect x="60" y="256" width="510" height="14" rx="7" fill="#1f2534" />
+          <rect id="pl-bar" x="60" y="256" width="510" height="14" rx="7" fill="var(--lw)" />
+          <text x="60" y="296" font-family="Inter" font-size="12" fill="#a3a9b6">{pl.progress} · <tspan id="pl-pct" fill="#f5f1e8" font-weight="700">100%</tspan></text>
+          {rows.map((ok, i) => <rect class="pl-row" data-ok={String(ok)} x={330 + i * 24} y="284" width="18" height="18" rx="4" fill="#2a3246" />)}
+        </svg>
+      </article>
+
+      <article class="panel">
+        <div class="card" data-card>
+          <span class="num">04</span>
+          <h3>{p4.title}</h3>
+          <p>{p4.text}</p>
+          <div class="stats">{t.stats.map(([n, l]) => <div><b>{n}</b><span>{l}</span></div>)}</div>
+        </div>
+        <svg class="scene" viewBox="0 0 640 360" aria-hidden="true">
+          <use href="#car" x="20" y="276" width="190" height="84" color="#4c7dff" />
+          <use href="#car" x="230" y="276" width="190" height="84" color="#f5f1e8" />
+          <use href="#car" x="440" y="276" width="190" height="84" color="#ffc531" />
+          {[115, 325, 535].map((x, i) => (
+            <g class="float" style={`--d:${i * 0.4}s`}><circle cx={x} cy="236" r="20" fill="#2bc48a" /><path d={`M${x - 9} 236l6 7 12-14`} stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" /></g>
+          ))}
+          <g class="float" style="--d:.9s"><path d="M290 70h40l16 16v62h-56z" fill="var(--err)" /><path d="M300 104h36M300 116h36M300 128h24" stroke="#fff" stroke-width="4" stroke-linecap="round" /><path d="M276 150 q -40 30 -10 60" stroke="#ff5a5f" stroke-width="3" stroke-dasharray="6 6" fill="none" /></g>
+        </svg>
+      </article>
+    </div>
+
+    <div class="road" aria-hidden="true"><div class="lane"></div></div>
+    <Avatar />
+  </div>
+</section>
+
+<style>
+  .float { animation: bob 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .dash { animation: dash 1.2s linear infinite; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  @keyframes dash { to { stroke-dashoffset: -32; } }
+  @media (prefers-reduced-motion: reduce) { .float, .dash { animation: none; } }
+</style>

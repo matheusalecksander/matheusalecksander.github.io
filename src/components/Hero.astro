@@ -1,0 +1,27 @@
+---
+import type { Locale } from '../i18n/locale';
+import { ui } from '../i18n/ui';
+interface Props { locale: Locale }
+const t = ui[Astro.props.locale].hero;
+const stickers = [
+  ['Node.js', '#2bc48a', '-8deg', '12%', '72%'],
+  ['TypeScript', '#4c7dff', '5deg', '18%', '84%'],
+  ['React', '#f5f1e8', '-4deg', '70%', '86%'],
+  ['Tech Lead', '#ffc531', '7deg', '78%', '70%'],
+];
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="stickers" aria-hidden="true">
+    {stickers.map(([label, bg, r, top, left]) => (
+      <span class="sticker" data-sticker style={`background:${bg};--r:${r};top:${top};left:${left}`}>{label}</span>
+    ))}
+  </div>
+  <p class="kicker">{t.kicker}</p>
+  <h1 id="hero-title">{t.title.map((line) => <span class="line"><span>{line}</span></span>)}</h1>
+  <p class="lead">{t.lead}</p>
+  <div class="actions">
+    <a class="btn primary" href="#prologue">{t.cta} ↓</a>
+    <a class="btn" href="/cv-matheus-alecksander-en.pdf" download>{t.cv}</a>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">{t.scroll}<i></i></div>
+</section>

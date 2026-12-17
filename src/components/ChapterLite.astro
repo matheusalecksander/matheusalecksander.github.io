@@ -1,0 +1,16 @@
+---
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/locale';
+interface Props { locale: Locale; chapter: 'harve' | 'rapido' }
+const { locale, chapter } = Astro.props;
+const t = ui[locale][chapter];
+---
+<section class={`chapter-lite ${chapter}`} aria-labelledby={`${chapter}-title`}>
+  <div class="sign" data-reveal>
+    <span class="period">{t.period}</span>
+    <h2 id={`${chapter}-title`}>{t.title}</h2>
+    <span class="role">{t.role}</span>
+    <span class="badge">{ui[locale].upcoming}</span>
+  </div>
+  <ul>{t.items.map((item) => <li data-reveal>{item}</li>)}</ul>
+</section>

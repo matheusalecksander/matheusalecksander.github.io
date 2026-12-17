@@ -1,0 +1,24 @@
+---
+import type { Locale } from '../i18n/locale';
+import { ui } from '../i18n/ui';
+interface Props { locale: Locale }
+const t = ui[Astro.props.locale].prologue;
+---
+<section class="prologue" id="prologue" aria-labelledby="prologue-title">
+  <div class="sign" data-reveal>
+    <span class="period">{t.period}</span>
+    <h2 id="prologue-title">{t.title}</h2>
+    <p>{t.text}</p>
+  </div>
+  <svg viewBox="0 0 460 300" aria-hidden="true" data-reveal>
+    <rect x="20" y="220" width="420" height="16" rx="4" fill="#3a3f4c" />
+    <rect x="50" y="236" width="12" height="64" fill="#2a2f3a" /><rect x="398" y="236" width="12" height="64" fill="#2a2f3a" />
+    <g id="pro-folder"><rect x="60" y="150" width="140" height="70" rx="6" fill="#d9a441" /><rect x="60" y="140" width="56" height="18" rx="4" fill="#c7902f" />
+      {[0, 1, 2].map((i) => <rect x={76} y={166 + i * 14} width="108" height="6" rx="3" fill="#f5e3b8" />)}</g>
+    <g id="pro-laptop">
+      <rect id="pro-screen" x="240" y="104" width="170" height="110" rx="8" fill="#1c2230" style="transform-origin: 325px 214px" />
+      <g id="pro-code">{([[262, 70, '#4c7dff'], [262, 110, '#2bc48a'], [276, 90, '#ffc531'], [276, 60, '#f5f1e8'], [262, 100, '#4c7dff']] as const).map(([x, w, c], i) => <rect x={x} y={124 + i * 16} width={w} height="7" rx="3.5" fill={c} />)}</g>
+      <path d="M226 214h198l-10 8H236z" fill="#9aa3b5" />
+    </g>
+  </svg>
+</section>
