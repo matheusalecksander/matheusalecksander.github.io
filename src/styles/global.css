@@ -60,6 +60,10 @@ img, svg { display: block; max-width: 100%; }
 @keyframes cue { 0%, 100% { transform: scaleY(0.4); transform-origin: top; } 50% { transform: scaleY(1); } }
 .stickers { position: absolute; inset: 0; pointer-events: none; }
 .sticker { position: absolute; white-space: nowrap; font: 800 0.9rem var(--display); padding: 8px 14px; border-radius: 12px; color: #111; rotate: var(--r, -6deg); box-shadow: 0 10px 30px #0006; }
+/* flutua devagar, cada chip no seu ritmo; usa translate para não brigar com o transform do GSAP */
+.motion .sticker { animation: drift var(--t, 5s) ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes drift { from { translate: 0 0; } to { translate: 0 -9px; } }
+.sign .role-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 
 /* Chapter sign (comum) */
 .sign { display: grid; gap: 6px; }
@@ -99,7 +103,7 @@ img, svg { display: block; max-width: 100%; }
 .motion .chapter-scene .chapter-sign h2 { font-size: clamp(1.6rem, 3.2vw, 2.6rem); }
 .motion .track { flex-direction: row; position: absolute; inset: 0; will-change: transform; z-index: 2; }
 .motion .panel { flex: 0 0 100vw; height: 100%; padding: 0; display: block; }
-.motion .panel .card { position: absolute; left: clamp(16px, 6vw, 96px); top: clamp(220px, 28vh, 300px); width: min(420px, 40vw); }
+.motion .panel .card { position: absolute; left: clamp(16px, 6vw, 96px); top: max(clamp(220px, 28vh, 300px), calc(var(--sign-h, 0px) + 16px)); width: min(420px, 40vw); }
 .motion .panel .scene { position: absolute; right: clamp(0px, 5vw, 80px); bottom: calc(var(--road-h) - 2px); width: min(56vw, 760px); }
 .skyline path { fill: var(--sky, #1a2236); }
 .motion .skyline { display: block; position: absolute; left: 0; bottom: var(--road-h); width: 260vw; height: 46vh; z-index: 1; opacity: 0.5; will-change: transform; }
@@ -111,6 +115,7 @@ img, svg { display: block; max-width: 100%; }
   .motion .chapter-scene .chapter-sign { padding: 76px 16px 0; gap: 2px; }
   .motion .chapter-scene .chapter-sign h2 { font-size: 1.45rem; }
   .motion .chapter-scene .chapter-sign .role { font-size: 0.85rem; }
+  .sign .tags { display: none; }
   .motion .panel .card { z-index: 2; top: calc(var(--sign-h, 190px) + 10px); left: 16px; right: 16px; width: auto; max-width: none; padding: 16px 18px; }
   .motion .panel .card h3 { font-size: 1.2rem; }
   .motion .panel .card p { font-size: 0.9rem; line-height: 1.5; }
@@ -174,7 +179,7 @@ footer { background: #16213f; text-align: center; color: #8d9bbd; font-size: 0.8
 .dash { animation: dash 1.2s linear infinite; }
 @keyframes bob { 50% { transform: translateY(-8px); } }
 @keyframes dash { to { stroke-dashoffset: -32; } }
-@media (prefers-reduced-motion: reduce) { .float, .dash, .scroll-cue i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .float, .dash, .scroll-cue i, .sticker { animation: none; } }
 
 /* Sem movimento, o quadro da Harve mostra só o primeiro módulo */
 .hb-state:not([data-i='0']) { opacity: 0; }
@@ -186,5 +191,6 @@ footer { background: #16213f; text-align: center; color: #8d9bbd; font-size: 0.8
   .sticker:nth-child(2) { top: 92px !important; left: auto !important; right: 16px; }
   .sticker:nth-child(3) { top: auto !important; bottom: 76px; left: 16px !important; }
   .sticker:nth-child(4) { top: auto !important; bottom: 80px; left: auto !important; right: 16px; }
+  .sticker:nth-child(n+5) { display: none; }
   .hero { padding-top: 140px; padding-bottom: 130px; }
 }

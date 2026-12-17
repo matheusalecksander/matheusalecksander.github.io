@@ -3,15 +3,18 @@
 // Os painéis entram pelo slot; o movimento fica em scripts/motion.ts.
 import Avatar from './Avatar.astro';
 
-interface Props { name: string; km: string; place: string; title: string; role: string; id?: string }
-const { name, km, place, title, role, id } = Astro.props;
+interface Props { name: string; km: string; place: string; title: string; role: string; stack?: string[]; id?: string }
+const { name, km, place, title, role, stack, id } = Astro.props;
 ---
 <section class={`chapter-scene chapter-${name}`} id={id} data-scene={name} aria-labelledby={`${name}-title`}>
   <div class="pin">
     <header class="sign chapter-sign">
       <span class="period"><b class="km">KM {km}</b> {place}</span>
       <h2 id={`${name}-title`}>{title}</h2>
-      <span class="role">{role}</span>
+      <div class="role-row">
+        <span class="role">{role}</span>
+        {stack && <ul class="tags">{stack.map((s) => <li>{s}</li>)}</ul>}
+      </div>
     </header>
 
     <svg class="skyline" viewBox="0 0 2600 300" preserveAspectRatio="none" aria-hidden="true">

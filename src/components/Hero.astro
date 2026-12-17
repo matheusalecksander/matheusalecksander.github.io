@@ -8,12 +8,14 @@ const stickers = [
   ['TypeScript', '#4c7dff', '5deg', '18%', '84%'],
   ['React', '#f5f1e8', '-4deg', '70%', '86%'],
   ['NestJS', '#ffc531', '7deg', '78%', '70%'],
+  ['Docker', '#2496ed', '-5deg', '36%', '80%'],
+  ['AWS', '#ff9900', '6deg', '50%', '88%'],
 ];
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="stickers" aria-hidden="true">
-    {stickers.map(([label, bg, r, top, left]) => (
-      <span class="sticker" data-sticker style={`background:${bg};--r:${r};top:${top};left:${left}`}>{label}</span>
+    {stickers.map(([label, bg, r, top, left], i) => (
+      <span class="sticker" data-sticker style={`background:${bg};--r:${r};top:${top};left:${left};--d:${-i * 1.3}s;--t:${4 + (i % 3)}s`}>{label}</span>
     ))}
   </div>
   <p class="kicker">{t.kicker}</p>

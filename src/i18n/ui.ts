@@ -26,6 +26,7 @@ const en = {
     place: 'LW Tecnologia · until 2024',
     title: 'From PHP to microservices',
     role: 'Developer I → II → Mid-level: two promotions in 15 months',
+    stack: ['AWS', 'Microservices'],
     panels: [
       {
         title: 'Plates, vehicle tax and licensing',
@@ -88,6 +89,7 @@ const en = {
     place: 'Grupo Rápido Latina · to date',
     title: 'The distribution center',
     role: 'Senior Software Engineer · Development Lead',
+    stack: ['DigitalOcean', 'Docker', 'CI/CD'],
     panels: [
       {
         title: 'Leading the team and the infrastructure',
@@ -167,6 +169,7 @@ const pt: Dict = {
     place: 'LW Tecnologia · até 2024',
     title: 'Do PHP aos microsserviços',
     role: 'Dev I → II → Pleno: duas promoções em 15 meses',
+    stack: ['AWS', 'Microsserviços'],
     panels: [
       {
         title: 'Emplacamento, IPVA e licenciamento',
@@ -229,6 +232,7 @@ const pt: Dict = {
     place: 'Grupo Rápido Latina · até hoje',
     title: 'O centro de distribuição',
     role: 'Engenheiro de Software Sênior · Líder de Desenvolvimento',
+    stack: ['DigitalOcean', 'Docker', 'CI/CD'],
     panels: [
       {
         title: 'Liderando o time e a infraestrutura',
