@@ -12,7 +12,7 @@ const t = ui[locale].contact;
     <a class="btn primary" href="mailto:matheusalecksander@gmail.com">{t.email}</a>
     <a class="btn" href="https://www.linkedin.com/in/matheus-alecksander" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a class="btn" href="https://github.com/matheusalecksander" target="_blank" rel="noopener">GitHub ↗</a>
-    <a class="btn" href="/cv-matheus-alecksander-en.pdf" download>{t.cv}</a>
+    <a class="btn" href={`/cv-matheus-alecksander-${Astro.props.locale}.pdf`} download>{t.cv}</a>
   </div>
 </section>
 <footer>© {new Date().getFullYear()} Matheus Alecksander · {ui[locale].footer}</footer>

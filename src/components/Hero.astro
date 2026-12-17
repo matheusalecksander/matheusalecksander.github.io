@@ -23,7 +23,7 @@ const stickers = [
   <p class="lead">{t.lead}</p>
   <div class="actions">
     <a class="btn primary" href="#prologue">{t.cta} ↓</a>
-    <a class="btn" href="/cv-matheus-alecksander-en.pdf" download>{t.cv}</a>
+    <a class="btn" href={`/cv-matheus-alecksander-${Astro.props.locale}.pdf`} download>{t.cv}</a>
   </div>
   <div class="scroll-cue" aria-hidden="true">{t.scroll}<i></i></div>
 </section>
