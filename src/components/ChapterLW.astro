@@ -109,6 +109,7 @@ const rows = [true, true, false, true, true, true, false, true, true, true];
           <h3>{p4.title}</h3>
           <p>{p4.text}</p>
           <div class="stats">{t.stats.map(([n, l]) => <div><b>{n}</b><span>{l}</span></div>)}</div>
+          <a class="case-link" href={`/${Astro.props.locale}/pipeline/`}>{t.caseLink}</a>
         </div>
         <svg class="scene" viewBox="0 0 640 360" aria-hidden="true">
           <use href="#car" x="20" y="276" width="190" height="84" color="#4c7dff" />

@@ -194,3 +194,17 @@ footer { background: #16213f; text-align: center; color: #8d9bbd; font-size: 0.8
   .sticker:nth-child(n+5) { display: none; }
   .hero { padding-top: 140px; padding-bottom: 130px; }
 }
+
+/* Estudo de caso */
+.case-link { display: inline-block; margin-top: 14px; color: #b9c6e6; font-weight: 600; }
+.case { max-width: 68ch; margin: 0 auto; padding: 0 clamp(16px, 6vw, 24px) 12vh; }
+.case-head { padding: 140px 0 40px; }
+.case-head h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 18px 0 14px; }
+.case-back, .case-context { color: var(--muted); }
+.case-back { font-weight: 600; }
+.case section { margin-top: 44px; }
+.case h2 { font-size: 1.6rem; margin-bottom: 14px; }
+.case p, .case li { color: #d3d7df; font-size: 1.08rem; line-height: 1.7; }
+.case p + p, .case ol + p { margin-top: 14px; }
+.case ol, .case section > ul { padding-left: 1.3em; margin: 0; display: grid; gap: 8px; }
+.case-end { margin-top: 56px; }

@@ -46,6 +46,7 @@ const en = {
       },
     ],
     payments: 'payments · reconciliation',
+    caseLink: 'Read the case study',
     pipeline: { steps: ['Upload', 'S3', 'SQS', 'Consumer', 'WebSocket'], progress: 'processing rows', errors: 'errors.xlsx' },
     stats: [
       ['2–3 min', 'before, in the browser'],
@@ -189,6 +190,7 @@ const pt: Dict = {
       },
     ],
     payments: 'pagamentos · conciliação',
+    caseLink: 'Ler o estudo de caso',
     pipeline: { steps: ['Upload', 'S3', 'SQS', 'Consumer', 'WebSocket'], progress: 'processando linhas', errors: 'erros.xlsx' },
     stats: [
       ['2–3 min', 'antes, no navegador'],

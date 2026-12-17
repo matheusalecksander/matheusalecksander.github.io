@@ -2,11 +2,12 @@
 import '../styles/global.css';
 import { LOCALES, type Locale } from '../i18n/locale';
 
-interface Props { locale: Locale; title: string; description: string }
-const { locale, title, description } = Astro.props;
+// path: trecho depois de /<locale>/, ex. 'pipeline/'
+interface Props { locale: Locale; title: string; description: string; path?: string }
+const { locale, title, description, path = '' } = Astro.props;
 const htmlLang = locale === 'pt' ? 'pt-BR' : 'en';
 const site = Astro.site!;
-const url = new URL(`/${locale}/`, site).href;
+const url = new URL(`/${locale}/${path}`, site).href;
 const image = new URL(`/og-${locale}.png`, site).href;
 ---
 <!doctype html>
@@ -17,10 +18,10 @@ const image = new URL(`/og-${locale}.png`, site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
-    {LOCALES.map((l) => <link rel="alternate" hreflang={l === 'pt' ? 'pt-BR' : 'en'} href={new URL(`/${l}/`, site).href} />)}
+    {LOCALES.map((l) => <link rel="alternate" hreflang={l === 'pt' ? 'pt-BR' : 'en'} href={new URL(`/${l}/${path}`, site).href} />)}
     <link rel="alternate" hreflang="x-default" href={site.href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={path ? 'article' : 'website'} />
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
