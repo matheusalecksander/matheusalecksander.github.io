@@ -8,7 +8,7 @@ const { locale, title, description, path = '' } = Astro.props;
 const htmlLang = locale === 'pt' ? 'pt-BR' : 'en';
 const site = Astro.site!;
 const url = new URL(`/${locale}/${path}`, site).href;
-const image = new URL(`/og-${locale}.png`, site).href;
+const image = new URL(`/og-${locale}.png?v=2`, site).href;
 ---
 <!doctype html>
 <html lang={htmlLang}>
