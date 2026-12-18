@@ -2,19 +2,22 @@
 import Base from '../../../layouts/Base.astro';
 import Header from '../../../components/Header.astro';
 import { LOCALES, type Locale } from '../../../i18n/locale';
-import { caseStudy } from '../../../i18n/case';
+import { cases } from '../../../i18n/case';
 
 export function getStaticPaths() {
-  return LOCALES.map((lang) => ({ params: { lang } }));
+  return LOCALES.flatMap((lang) => Object.keys(cases).map((slug) => ({ params: { lang, slug } })));
 }
 const locale = Astro.params.lang as Locale;
-const c = caseStudy[locale];
+const slug = Astro.params.slug as string;
+const c = cases[slug][locale];
+const path = `${slug}/`;
+const back = `/${locale}/#${c.backTo}`;
 ---
-<Base locale={locale} title={`${c.title} | Matheus Alecksander`} description={c.meta} path="pipeline/">
-  <Header locale={locale} path="pipeline/" />
+<Base locale={locale} title={`${c.title} | Matheus Alecksander`} description={c.meta} path={path}>
+  <Header locale={locale} path={path} />
   <main id="main" class="case">
     <header class="case-head">
-      <a class="case-back" href={`/${locale}/#journey`}>{c.back}</a>
+      <a class="case-back" href={back}>{c.back}</a>
       <h1>{c.title}</h1>
       <p class="case-context">{c.context}</p>
       <ul class="tags">{c.stack.map((s) => <li>{s}</li>)}</ul>
@@ -27,6 +30,6 @@ const c = caseStudy[locale];
         {s.list && <ul>{s.list.map((x) => <li>{x}</li>)}</ul>}
       </section>
     ))}
-    <p class="case-end"><a class="btn" href={`/${locale}/#journey`}>{c.back}</a></p>
+    <p class="case-end"><a class="btn" href={back}>{c.back}</a></p>
   </main>
 </Base>

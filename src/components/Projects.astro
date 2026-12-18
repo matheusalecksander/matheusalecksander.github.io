@@ -14,7 +14,8 @@ const t = ui[Astro.props.locale].projects;
         <p>{p.text}</p>
         <ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul>
         <div class="project-links">
-          <a href={p.live} target="_blank" rel="noopener">{p.liveLabel} ↗</a>
+          {p.case && <a href={`/${Astro.props.locale}/${p.case}/`}>{p.caseLabel}</a>}
+          {p.live && <a href={p.live} target="_blank" rel="noopener">{p.liveLabel} ↗</a>}
           <a href={p.link} target="_blank" rel="noopener">{p.linkLabel} ↗</a>
         </div>
       </article>
